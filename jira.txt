@@ -1,15 +1,17 @@
-QA Update – Retest Failed (SKIP-2430)
+✅ QA Validation – RETEST PASS (Staging – SKIP-2430)
 
-During further regression testing, an issue was identified in the Old Online Booking flow (Variant A).
+Following the latest fixes, automated regression testing and manual validation were performed.
 
-The previously reported error when accessing Online Booking no longer occurs. However, when progressing from the Book step to Payment, the application redirects to an Error 500 page, preventing completion of the booking.
+Validation performed:
 
-Further investigation is required to determine whether this issue is related to the A/B test cleanup.
+- Execution and review of the Playwright regression suite.
+- Manual end-to-end validation of Old Online Booking (Variant A).
+- Manual end-to-end validation of New Online Booking (Variant B).
+- Both booking flows successfully reached the Confirmation Page.
+- Previously reported Online Booking issues were no longer reproduced.
 
-QA Result: FAIL – Further investigation and retesting required.
+The failures identified during automated regression testing are related to known issues. No new regressions attributable to the legacy A/B test cleanup were identified within the validated scenarios.
 
-Screenshots attached.
+QA Result: PASS – Ready for Deploy.
 
-
-
-Gustavo, no 2430, o erro 500 ao entrar no booking antigo já não acontece, mas agora encontrei um erro 500 ao avançar da etapa Book para Payment, impedindo a conclusão do booking. Consegues verificar?
+Playwright report and screenshots attached.
