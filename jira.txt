@@ -1,4 +1,4 @@
-✅ QA Validation – RETEST PASS (Staging – SKIP-2430)
+QA Validation – RETEST PASS (Staging – SKIP-2430)
 
 Following the latest fixes, automated regression testing and manual validation were performed.
 
