@@ -1,4 +1,4 @@
-⚠️ QA Update – Branch Synchronisation Blocked (SKIP-2433)
+QA Update – Branch Synchronisation Blocked (SKIP-2433)
 
 While preparing the branch for regression testing, merge conflicts were identified when attempting to synchronise it with master.
 
