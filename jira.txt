@@ -1,17 +1,12 @@
-QA Validation – RETEST PASS (Staging – SKIP-2430)
+⚠️ QA Update – Branch Synchronisation Blocked (SKIP-2433)
 
-Following the latest fixes, automated regression testing and manual validation were performed.
+While preparing the branch for regression testing, merge conflicts were identified when attempting to synchronise it with master.
 
-Validation performed:
+Please resolve the merge conflicts so that QA can proceed with regression testing against the updated branch.
 
-- Execution and review of the Playwright regression suite.
-- Manual end-to-end validation of Old Online Booking (Variant A).
-- Manual end-to-end validation of New Online Booking (Variant B).
-- Both booking flows successfully reached the Confirmation Page.
-- Previously reported Online Booking issues were no longer reproduced.
+QA Status: BLOCKED – Awaiting merge conflict resolution.
 
-The failures identified during automated regression testing are related to known issues. No new regressions attributable to the legacy A/B test cleanup were identified within the validated scenarios.
+Screenshot attached.
 
-QA Result: PASS – Ready for Deploy.
 
-Playwright report and screenshots attached.
+Hi Luca, I tried to sync the SKIP-2433 branch with master, but there are merge conflicts. Could you please resolve them so I can proceed with regression testing?
