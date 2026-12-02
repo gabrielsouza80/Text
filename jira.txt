@@ -1,12 +1,14 @@
-QA Update – Branch Synchronisation Blocked (SKIP-2433)
+QA Validation – PASS (Staging – SKIP-2441)
 
-While preparing the branch for regression testing, merge conflicts were identified when attempting to synchronise it with master.
+Retesting was completed successfully on desktop and mobile across both A/B test variants.
 
-Please resolve the merge conflicts so that QA can proceed with regression testing against the updated branch.
+Following clarification with Gustavo and Sian, the expected mobile behaviour was confirmed and validated:
 
-QA Status: BLOCKED – Awaiting merge conflict resolution.
+- Variant A: Search results update automatically when filters are selected.
+- Variant B: Search results update after clicking the Apply button.
 
-Screenshot attached.
+This distinction is intentional to preserve the differences between both variants.
 
+The original acceptance criteria were successfully validated, including the visibility and removal of selected filters when no exact matches are available.
 
-Hi Luca, I tried to sync the SKIP-2433 branch with master, but there are merge conflicts. Could you please resolve them so I can proceed with regression testing?
+QA Result: PASS – Ready for Deploy.
