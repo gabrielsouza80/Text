@@ -1,17 +1,5 @@
-Examples of dynamic availability messages:
+Hi Sian, when you have a chance, could you please take a look at my comment on SKIP-2448?
 
-Scenario 1 – One available unit, already allocated to Room 1:
+I've discussed the current room allocation behaviour with Gustavo, and although the fix is working as expected in the scenarios tested so far, I've identified a potential UX concern regarding automatic room reallocation and its impact on the customer experience.
 
-🔒 Unavailable — already selected for Room 1.
-
-Change your Room 1 selection to make this room type available.
-
-Scenario 2 – Two available units, already allocated to Rooms 1 and 2:
-
-🔒 Unavailable — already selected for Rooms 1 and 2.
-
-Change one of these room selections to make this room type available.
-
-The message should dynamically identify the rooms using all available units, regardless of the number of rooms included in the booking.
-
-This approach would prevent unintended changes while making room availability and allocation more intuitive.
+I've included a suggested improvement and some examples in the ticket. I'd appreciate your thoughts on whether we should keep the current behaviour or consider the suggested approach.
