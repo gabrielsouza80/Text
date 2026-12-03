@@ -1,8 +1,13 @@
-Márcio, sobre o SKIP-2457, pelo que percebi, o problema acontece no endpoint `GetBaggageAllowance` quando o `baggageAllowanceRequest` é nulo.
+**✅ QA Validation – PASS (Staging – SKIP-2463)**
 
-Recomendas validar diretamente pela API, enviando requests válidos, nulos e inválidos, e depois fazer uma regressão no Online Booking?
+Validated the baggage logic for Crystal short breaks in the New Online Booking flow and compared the behaviour with the Old Online Booking flow.
 
-- Tens algum exemplo de request ou Holiday ID que possa utilizar como referência?
-- Qual é a resposta esperada quando o request é nulo ou inválido?
-- Existe algum cenário específico no Online Booking que permita reproduzir o erro original?
-- Há mais algum comportamento que consideras importante validar?
+**Test results:**
+
+- Crystal short break (3 nights): “Baggage not included” correctly displayed in both booking flows.
+- Baggage information is consistent between the flight details and booking summary.
+- Regression testing with a 7-night holiday confirmed that the included baggage allowance (20 kg per passenger) is correctly displayed.
+
+No regressions were identified within the validated scenarios.
+
+**QA Result: PASS – Ready for Deploy.**
