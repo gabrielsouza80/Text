@@ -15,8 +15,9 @@ Suggested UX improvement:
 
 - Dynamically update the remaining availability of each room type according to the current room selections.
 - Allow selection while units remain available.
-- When no units remain available, disable the option for other rooms, keeping it greyed out with a lock icon and a clear explanatory message.
+- When the remaining availability reaches zero, disable the option for other rooms where that room type has not already been selected, keeping it greyed out with a lock icon and a clear explanatory message.
 - Dynamically identify which rooms are already using the available units.
+- Preserve existing room selections and prevent unintended automatic reallocation.
 - Make the option available again when a previously allocated unit is released.
 
 Example:
@@ -27,7 +28,7 @@ If two units of a room type are available and both have already been selected fo
 
 Allocated to: Room 1 and Room 2.
 
-Change an existing room selection to make this room type available.
+Change one of these room selections to make this room type available.
 
 This approach would prevent unintended changes while making room availability and allocation more intuitive, regardless of the number of rooms included in the booking.
 
@@ -36,7 +37,6 @@ This approach would prevent unintended changes while making room availability an
 What are your thoughts on this approach? Would you prefer to include this improvement within SKIP-2448 or create a separate ticket specifically for the UX improvement?
 
 QA Status: IN TEST – Remaining scenarios and UX clarification pending.
-
 
 
 
