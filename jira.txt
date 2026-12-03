@@ -1,13 +1,8 @@
-Gustavo, estou a aproveitar que os tickets SKIP-2449, SKIP-2453 e SKIP-2454 ainda estão em Code Review para preparar os casos de teste e esclarecer algumas dúvidas.
+Márcio, sobre o SKIP-2457, pelo que percebi, o problema acontece no endpoint `GetBaggageAllowance` quando o `baggageAllowanceRequest` é nulo.
 
-Pelo que percebi, os três devem ser testados em conjunto, envolvendo o Bluebird, a base de dados e a API.
+Recomendas validar diretamente pela API, enviando requests válidos, nulos e inválidos, e depois fazer uma regressão no Online Booking?
 
-- Como recomendas testar estes três tickets e quais são os principais cenários que devo validar?
-- O script SQL do SKIP-2453 já estará executado em staging ou será necessário pedir a alguém para executá-lo?
-- No SKIP-2449, a descrição indica que menores de 12 anos são permitidos durante as Peak Dates, mas o Acceptance Criteria do SKIP-2454 indica o contrário. Qual é o comportamento correto?
-- Tens alguns Holiday IDs de referência para testar as restrições de idade dentro e fora das Peak Dates?
-- Qual é o tempo de cache das Peak Dates na API? Existe alguma forma de limpar o cache ou simular a sua expiração?
-- Como posso testar o fallback quando o Bluebird está indisponível e verificar os warnings da API?
-- Existe algum outro cenário específico ou caso mais complexo ao qual devo dar especial atenção?
-
-Queria já entender melhor a funcionalidade e deixar os casos de teste preparados para conseguir avançar diretamente com a validação quando os tickets chegarem a Ready for Test.
+- Tens algum exemplo de request ou Holiday ID que possa utilizar como referência?
+- Qual é a resposta esperada quando o request é nulo ou inválido?
+- Existe algum cenário específico no Online Booking que permita reproduzir o erro original?
+- Há mais algum comportamento que consideras importante validar?
