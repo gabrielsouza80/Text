@@ -1,11 +1,4 @@
-Podíamos manter a opção a cinzento, como está agora, mas com um ícone de cadeado e uma mensagem mais explícita, por exemplo:
-
-🔒 Unavailable — already selected for Room 1.
-Change your Room 1 selection to make this room available.
-
-Assim, o utilizador perceberia por que motivo a opção está bloqueada e como pode voltar a disponibilizá-la, sem alterar involuntariamente a seleção de outro quarto.
-
-O que achas? Talvez seja interessante confirmar também com a Sian.QA Update – Room Allocation & UX Improvement (SKIP-2448)
+QA Update – Room Allocation & UX Improvement (SKIP-2448)
 
 The room allocation fix is working as expected in the scenarios validated so far. However, a potential usability issue was identified during testing.
 
@@ -45,6 +38,9 @@ What are your thoughts on this approach? Would you prefer to include this improv
 QA Status: IN TEST – Remaining scenarios and UX clarification pending.
 
 
+
+
+
 Gustavo, funcionalmente está a funcionar corretamente nos cenários que validei até agora, mas acho que visualmente não está muito intuitivo. Até eu demorei um pouco a perceber o comportamento.
 
 Acho que seria interessante atualizar dinamicamente a quantidade de quartos disponíveis conforme as seleções do utilizador. Quando todas as unidades de um determinado tipo de quarto estiverem atribuídas, a opção ficaria bloqueada nos restantes quartos.
@@ -52,6 +48,7 @@ Acho que seria interessante atualizar dinamicamente a quantidade de quartos disp
 Da forma atual, o utilizador pode alterar a seleção de um quarto sem perceber que está também a alterar a seleção de outro, podendo inclusive modificar o preço total da reserva sem se aperceber.
 
 O que achas? Preferes melhorar isso neste ticket ou criar outro especificamente para esta melhoria de UX?
+
 
 
 
