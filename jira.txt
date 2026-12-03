@@ -1,14 +1,7 @@
-QA Validation – PASS (Staging – SKIP-2441)
+Gustavo, funcionalmente está a funcionar corretamente nos cenários que validei até agora, mas acho que visualmente não está muito intuitivo. Até eu demorei um pouco a perceber o comportamento.
 
-Retesting was completed successfully on desktop and mobile across both A/B test variants.
+Acho que seria interessante bloquear a opção quando já está atribuída a outro quarto e apresentar uma informação mais visível, indicando, por exemplo, que aquele tipo de quarto já foi selecionado no Room 1.
 
-Following clarification with Gustavo and Sian, the expected mobile behaviour was confirmed and validated:
+Da forma atual, o utilizador pode alterar a seleção de um quarto sem perceber que está a alterar também a seleção de outro.
 
-- Variant A: Search results update automatically when filters are selected.
-- Variant B: Search results update after clicking the Apply button.
-
-This distinction is intentional to preserve the differences between both variants.
-
-The original acceptance criteria were successfully validated, including the visibility and removal of selected filters when no exact matches are available.
-
-QA Result: PASS – Ready for Deploy.
+O que achas? Preferes melhorar isso neste ticket ou criar outro ticket especificamente para essa melhoria de UX?
