@@ -5,4 +5,69 @@ Change your Room 1 selection to make this room available.
 
 Assim, o utilizador perceberia por que motivo a opção está bloqueada e como pode voltar a disponibilizá-la, sem alterar involuntariamente a seleção de outro quarto.
 
-O que achas? Talvez seja interessante confirmar também com a Sian.
+O que achas? Talvez seja interessante confirmar também com a Sian.QA Update – Room Allocation & UX Improvement (SKIP-2448)
+
+The room allocation fix is working as expected in the scenarios validated so far. However, a potential usability issue was identified during testing.
+
+When all available units of a room type have already been allocated, selecting that option in another room can change a previous room selection without the customer clearly understanding what has happened.
+
+Potential consequences:
+
+- Unintentional changes to previously selected rooms.
+- Difficulty understanding why another room selection has changed or been removed.
+- Unexpected changes to the total booking price.
+- Customer confusion, frustration or potential booking abandonment.
+
+Suggested UX improvement:
+
+- Dynamically update the remaining availability of each room type according to the current room selections.
+- Allow selection while units remain available.
+- When no units remain available, disable the option for other rooms, keeping it greyed out with a lock icon and a clear explanatory message.
+- Dynamically identify which rooms are already using the available units.
+- Make the option available again when a previously allocated unit is released.
+
+Example:
+
+If two units of a room type are available and both have already been selected for Room 1 and Room 2, the option in Room 3 should be disabled and display:
+
+🔒 Unavailable — all available rooms of this type have already been selected.
+
+Allocated to: Room 1 and Room 2.
+
+Change an existing room selection to make this room type available.
+
+This approach would prevent unintended changes while making room availability and allocation more intuitive, regardless of the number of rooms included in the booking.
+
+@Sian @Gustavo
+
+What are your thoughts on this approach? Would you prefer to include this improvement within SKIP-2448 or create a separate ticket specifically for the UX improvement?
+
+QA Status: IN TEST – Remaining scenarios and UX clarification pending.
+
+
+Gustavo, funcionalmente está a funcionar corretamente nos cenários que validei até agora, mas acho que visualmente não está muito intuitivo. Até eu demorei um pouco a perceber o comportamento.
+
+Acho que seria interessante atualizar dinamicamente a quantidade de quartos disponíveis conforme as seleções do utilizador. Quando todas as unidades de um determinado tipo de quarto estiverem atribuídas, a opção ficaria bloqueada nos restantes quartos.
+
+Da forma atual, o utilizador pode alterar a seleção de um quarto sem perceber que está também a alterar a seleção de outro, podendo inclusive modificar o preço total da reserva sem se aperceber.
+
+O que achas? Preferes melhorar isso neste ticket ou criar outro especificamente para esta melhoria de UX?
+
+
+
+
+Podíamos manter a opção a cinzento quando a disponibilidade chegar a zero, mas com um ícone de cadeado e uma mensagem mais explícita e dinâmica.
+
+Por exemplo, se existir apenas uma unidade disponível:
+
+🔒 Unavailable — already selected for Room 1.
+Change your Room 1 selection to make this room available.
+
+Se existirem duas unidades e ambas já estiverem atribuídas:
+
+🔒 Unavailable — already selected for Rooms 1 and 2.
+Change one of these room selections to make this room available.
+
+Assim, independentemente da quantidade de quartos adicionados à reserva, o utilizador perceberia quantas unidades ainda estão disponíveis, por que motivo uma opção está bloqueada e como pode voltar a disponibilizá-la, sem alterar involuntariamente outras seleções.
+
+Acho que seria uma experiência mais intuitiva e segura para o cliente. Talvez seja interessante confirmar também com a Sian.
