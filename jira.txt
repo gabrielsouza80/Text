@@ -1,5 +1,15 @@
-Hi Sian, when you have a chance, could you please take a look at my comment on SKIP-2448?
+Giovani, estive a rever o SKIP-2371 e reparei que continua dependente do SKIP-2451, que atualmente está em TCL Backlog.
 
-I've discussed the current room allocation behaviour with Gustavo, and although the fix is working as expected in the scenarios tested so far, I've identified a potential UX concern regarding automatic room reallocation and its impact on the customer experience.
+Lembro-me de termos falado sobre esta dependência anteriormente. Continua a ser necessário aguardar pela resolução do 2451 antes de avançar com os deploys e testes do 2371, certo?
 
-I've included a suggested improvement and some examples in the ticket. I'd appreciate your thoughts on whether we should keep the current behaviour or consider the suggested approach.
+
+
+QA Update – Dependency Pending (SKIP-2371)
+
+While preparing for QA validation, I identified that this ticket remains dependent on SKIP-2451 (Club Med Extras > Ski Merch API), which is currently in TCL Backlog.
+
+This dependency was previously discussed with Giovani.
+
+Awaiting confirmation on whether QA can proceed with deployment and testing or should wait until SKIP-2451 is resolved.
+
+QA Status: Pending dependency clarification.
