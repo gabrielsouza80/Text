@@ -1,13 +1,355 @@
-**✅ QA Validation – PASS (Staging – SKIP-2463)**
+ **QA Validation – FAIL (SKIP-2463)**
 
-Validated the baggage logic for Crystal short breaks in the New Online Booking flow and compared the behaviour with the Old Online Booking flow.
+During boundary testing, a Crystal holiday with a duration of 6 nights incorrectly displayed "Hold luggage included".
 
-**Test results:**
+Following clarification with Gustavo, luggage should only be included from 7 nights onwards.
 
-- Crystal short break (3 nights): “Baggage not included” correctly displayed in both booking flows.
-- Baggage information is consistent between the flight details and booking summary.
-- Regression testing with a 7-night holiday confirmed that the included baggage allowance (20 kg per passenger) is correctly displayed.
+- Up to 5 nights: PASS.
+- 6 nights: FAIL.
+- 7 nights: PASS.
 
-No regressions were identified within the validated scenarios.
+Holiday ID: 195003881.
 
-**QA Result: PASS – Ready for Deploy.**
+**QA Status: FAIL – Returning to development for correction and subsequent retesting.**
+
+
+
+# SKIP-2431 — TripAdvisor Rate Limiting | QA Automation
+
+Atua como Senior QA Automation Engineer, especialista em Playwright, TypeScript, testes de API, testes de integração, Redis e análise de tráfego de rede.
+
+Preciso criar testes automatizados para validar o ticket SKIP-2431 — Trip advisor > Add our own rate limiting, no ambiente de staging da Iglu Ski.
+
+## 1. Contexto do ticket
+
+O objetivo é reintroduzir as avaliações do TripAdvisor no website, controlando o número de chamadas à API externa, evitando consumo desnecessário da quota e reduzindo chamadas originadas por bots e crawlers.
+
+O Acceptance Criteria original menciona aproximadamente 1.200 requests por dia. Contudo, após esclarecimento interno, o limite esperado passou a ser de 10.000 requests por dia, devendo a User Story ser atualizada.
+
+## 2. Informações técnicas
+
+- Limite diário esperado: 10.000 chamadas.
+- Limite informado pelo provider: 10 chamadas por segundo.
+- Controlo do limite diário através de Redis.
+- Janela de expiração do contador: 24 horas.
+- Feature toggle independente por ambiente.
+- Cache da feature toggle: aproximadamente 10 minutos.
+- Carregamento lazy dos dados do TripAdvisor.
+- Deteção de bots através do User-Agent.
+- O conteúdo visual e os dados apresentados pelo TripAdvisor não foram intencionalmente alterados.
+
+O developer já testou o mecanismo Redis com um limite reduzido de 10 chamadas. É necessária uma validação independente de QA.
+
+## 3. Ambiente e dados de referência
+
+Ambiente:
+
+https://skip-2431.staging.igluski.com
+
+Property de referência fornecida pelo developer:
+
+https://skip-2431.staging.igluski.com/ski-resorts/italy/sauze-d-oulx/villa-cary-hotel_2541?holidayId=183059312&offerid=1881609970
+
+Property: Villa Cary Hotel
+
+Holiday ID: 183059312
+
+Offer ID: 1881609970
+
+As properties que possuem `propertyTripAdvisorId` são candidatas a apresentar avaliações do TripAdvisor.
+
+Feature toggles:
+
+- `IgluSki.ShowTripAdvisorReviews.dev`
+- `IgluSki.ShowTripAdvisorReviews.staging`
+- `IgluSki.ShowTripAdvisorReviews.prod`
+
+Tabela SQL de referência:
+
+`Ski.dbo.FeatureToggle`
+
+Chave Redis apresentada durante a reunião:
+
+`tripadvisor-rate-limit`
+
+Confirma os nomes e comportamentos reais através do código disponível antes de utilizá-los.
+
+## 4. Análise obrigatória antes da implementação
+
+Antes de criar qualquer teste:
+
+- Analisa a estrutura atual do projeto de automação.
+- Identifica configurações, fixtures, helpers, Page Objects e padrões existentes.
+- Verifica se já existem testes relacionados com Property Pages, TripAdvisor, API, feature toggles ou Redis.
+- Reutiliza a infraestrutura existente sempre que possível.
+- Identifica os endpoints efetivamente utilizados pelo frontend.
+- Identifica quais chamadas são feitas pelo browser e quais são realizadas pelo backend ao provider.
+- Analisa os mecanismos de cache existentes.
+- Verifica se existem variantes A/B da Property Page que precisam de cobertura.
+- Identifica as limitações de acesso ao Redis, SQL e logs do backend.
+
+Não inventes endpoints, seletores, credenciais, configurações ou respostas esperadas.
+
+## 5. Cenários de teste obrigatórios
+
+### TC01 — Feature toggle ON
+
+- Confirmar que a feature toggle de staging está ativa.
+- Abrir uma property com avaliações do TripAdvisor.
+- Fazer scroll até às secções relevantes.
+- Verificar se a classificação e as avaliações são apresentadas.
+- Validar que as chamadas necessárias são realizadas corretamente.
+- Confirmar que não existem erros relacionados com esta integração.
+
+### TC02 — Feature toggle OFF
+
+- Executar o teste com a feature toggle de staging desativada.
+- Considerar o tempo de propagação do cache.
+- Abrir uma property que normalmente apresenta avaliações.
+- Fazer scroll por toda a página.
+- Confirmar que o TripAdvisor não é apresentado.
+- Confirmar que não são efetuadas chamadas externas desnecessárias ao TripAdvisor.
+- Verificar que as restantes funcionalidades da Property Page continuam operacionais.
+
+Caso não exista uma forma autorizada de alterar a feature toggle, preparar o teste e documentar a precondição necessária.
+
+### TC03 — Cache da feature toggle
+
+- Validar o comportamento após a alteração da configuração.
+- Verificar a propagação da alteração dentro do período de cache esperado.
+- Testar as transições ON → OFF e OFF → ON.
+- Confirmar que não é necessário um novo deploy para refletir a alteração.
+
+Evitar esperas fixas desnecessárias. Utilizar polling com timeout adequado, quando possível.
+
+### TC04 — Lazy loading
+
+Com a feature toggle ativa:
+
+1. Abrir a Property Page.
+2. Monitorizar o tráfego de rede desde o início da navegação.
+3. Confirmar que as chamadas não são realizadas prematuramente.
+4. Fazer scroll até à zona da classificação do TripAdvisor.
+5. Validar a primeira chamada esperada.
+6. Continuar o scroll até à secção de avaliações.
+7. Validar a segunda chamada esperada.
+8. Fazer scroll para cima e novamente para baixo.
+9. Verificar se existem chamadas duplicadas ou desnecessárias.
+
+Confirmar os triggers reais no código antes de definir as assertions.
+
+### TC05 — Deteção de bots
+
+Executar testes parametrizados utilizando User-Agents representativos.
+
+A lista apresentada durante a reunião inclui:
+
+- bot
+- crawler
+- spider
+- slurp
+- search
+- fetch
+- scan
+- monitor
+- archive
+- index
+- scrape
+- audit
+- applebot
+
+Confirmar a lista efetivamente implementada.
+
+Validar:
+
+- User-Agents identificados como bots não devem originar chamadas externas ao TripAdvisor.
+- Browsers normais devem continuar a conseguir carregar as avaliações.
+- Diferentes combinações de maiúsculas e minúsculas, quando aplicável.
+- Ausência de falsos positivos em User-Agents legítimos.
+- A Property Page continua funcional quando o TripAdvisor é bloqueado.
+
+### TC06 — Limite diário de requests
+
+Validar o limite de 10.000 chamadas utilizando análise de valores limite.
+
+Cenários prioritários:
+
+- Request número 9.999: permitido.
+- Request número 10.000: permitido.
+- Request número 10.001: bloqueado.
+- Requests posteriores ao limite: bloqueados.
+
+Confirmar que o bloqueio acontece na aplicação, antes de enviar uma chamada adicional ao provider, e não apenas porque o TripAdvisor rejeitou o pedido.
+
+Considerar o valor inicial do contador, uma vez que podem existir chamadas anteriores.
+
+Não assumir que cada navegação corresponde exatamente a duas chamadas externas. Validar a quantidade efetiva considerando cache, lazy loading, endpoints e possíveis retries.
+
+### TC07 — Concorrência e rate limiting
+
+Validar se pedidos simultâneos próximos do limite diário conseguem ultrapassar indevidamente as 10.000 chamadas.
+
+Utilizar um ambiente isolado, mocks ou uma estratégia de integração controlada.
+
+Verificar:
+
+- Comportamento de pedidos concorrentes.
+- Consistência do contador Redis.
+- Ausência de chamadas externas acima do limite.
+- Comportamento da aplicação quando a quota é atingida.
+
+O limite de 10 requests por segundo é uma restrição informada pelo provider. Não assumir que existe um mecanismo interno equivalente sem confirmar o código.
+
+### TC08 — Expiração do contador Redis
+
+- Confirmar a criação do contador.
+- Confirmar que a expiração é aplicada.
+- Verificar que chamadas posteriores não prolongam indevidamente a janela de expiração.
+- Confirmar que novas chamadas são permitidas após a expiração.
+- Validar que a nova janela começa corretamente.
+
+A janela esperada é de 24 horas. Não assumir que o contador é reiniciado à meia-noite.
+
+Utilizar testes isolados com janela reduzida ou mecanismos de simulação, quando disponíveis e autorizados.
+
+### TC09 — Falhas e fallback
+
+Se a infraestrutura de testes permitir:
+
+- Simular indisponibilidade do Redis.
+- Simular timeout do provider.
+- Simular respostas HTTP 429 e 500.
+- Simular resposta vazia ou inválida.
+- Verificar o comportamento da Property Page quando as avaliações não estão disponíveis.
+- Confirmar que o utilizador continua a conseguir consultar a property e utilizar as restantes funcionalidades.
+
+Verificar no código qual é o comportamento esperado antes de estabelecer as assertions.
+
+### TC10 — Regressão
+
+Validar:
+
+- Property com TripAdvisor ID.
+- Property sem TripAdvisor ID.
+- Property sem avaliações disponíveis.
+- Diferentes properties e resorts.
+- Navegação entre properties.
+- Refresh da página.
+- Desktop e mobile.
+- Variantes A/B relevantes, caso existam.
+- Galeria de imagens.
+- Informação da property.
+- Preços e disponibilidade.
+- Botão de início do Online Booking.
+
+## 6. Estratégia de automação
+
+Separar os testes nas seguintes categorias:
+
+- Smoke tests.
+- Functional tests.
+- Integration tests.
+- Regression tests.
+- Rate-limit tests.
+- Bot detection tests.
+- Controlled load tests.
+
+Utilizar:
+
+- Playwright e TypeScript.
+- Testes parametrizados.
+- Assertions determinísticas.
+- Monitorização de requests e responses.
+- Fixtures e helpers reutilizáveis.
+- Evidências de execução.
+- Screenshots em caso de falha.
+- Playwright traces em caso de falha.
+- Relatórios HTML e JSON, conforme a infraestrutura existente.
+
+Evitar seletores frágeis, sleeps desnecessários, duplicação de código e testes dependentes da ordem de execução.
+
+## 7. Restrições de segurança e execução
+
+O teste de volume não deve ser executado automaticamente juntamente com os testes normais.
+
+Antes de realizar milhares de chamadas reais:
+
+- Confirmar que o ambiente está isolado.
+- Confirmar que o contador e a quota do provider não afetam produção.
+- Confirmar que existe autorização para o teste de volume.
+- Considerar o tráfego já existente.
+- Respeitar o limite do provider.
+- Implementar mecanismos de interrupção perante erros inesperados ou HTTP 429.
+
+Preferir validar o limite através de testes de integração isolados ou com um provider simulado, mantendo o código real do mecanismo de rate limiting.
+
+Caso seja necessário criar um teste que efetue chamadas reais, deixá-lo separado, desativado por padrão e protegido por uma configuração explícita de execução.
+
+Não modificar diretamente o contador Redis partilhado.
+
+Não alterar feature toggles de produção.
+
+Não executar scripts SQL que modifiquem dados sem autorização.
+
+Não efetuar deploy, commit, push ou merge.
+
+Não alterar o código funcional da aplicação para fazer os testes passarem.
+
+## 8. Qualidade e evidências
+
+Cada cenário deverá possuir:
+
+- Test Case ID.
+- Objetivo.
+- Precondições.
+- Dados de teste.
+- Passos de execução.
+- Resultado esperado.
+- Resultado obtido.
+- Status.
+- Evidências.
+
+Distinguir claramente:
+
+- Requests do browser para a aplicação Iglu Ski.
+- Requests do backend para o TripAdvisor.
+- Chamadas satisfeitas através de cache.
+- Chamadas bloqueadas pelo mecanismo interno.
+- Chamadas rejeitadas pelo provider.
+
+A ausência de um elemento visual ou de uma chamada no browser não deve ser considerada, isoladamente, prova de que não existiu uma chamada do backend ao TripAdvisor.
+
+## 9. Entregáveis
+
+Pretendo receber:
+
+1. Análise da infraestrutura de testes existente.
+2. Plano de testes completo.
+3. Matriz de rastreabilidade entre requisitos e cenários.
+4. Testes automatizados implementados.
+5. Fixtures e helpers necessários.
+6. Comandos exatos para executar cada grupo de testes.
+7. Instruções para executar o teste de volume separadamente.
+8. Relatório dos testes efetivamente executados.
+9. Lista de defeitos, riscos e limitações encontrados.
+10. Lista de cenários que ainda necessitam de validação manual ou apoio do developer.
+
+Classificar os resultados como PASS, FAIL, BLOCKED ou NOT EXECUTED.
+
+Nunca classificar um teste como PASS sem evidências suficientes.
+
+## 10. Ordem de execução
+
+Primeiro, analisa o projeto e os requisitos.
+
+Depois, cria o plano de implementação e os casos de teste.
+
+Implementa os testes seguindo os padrões existentes.
+
+Executa apenas os testes seguros e autorizados que não impliquem alterações de infraestrutura ou consumo significativo da quota externa.
+
+Deixa os testes dependentes de configurações especiais preparados, identificando as precondições.
+
+No final, apresenta um relatório detalhado, indicando exatamente o que foi criado, executado, validado e o que permanece pendente.
+
+O objetivo não é simplesmente obter testes verdes, mas garantir que os testes conseguem identificar defeitos reais e proteger a aplicação contra regressões.
