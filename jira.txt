@@ -1,7 +1,55 @@
-Márcio, relativamente ao 2431, consegui validar através de testes automatizados a feature toggle ON/OFF, a propagação da cache, o lazy loading do rating e das reviews, a ausência de pedidos duplicados, a deteção de bots, a validação de requests e o honeypot, tanto em desktop como em mobile.
+# SKIP-2431 — Final QA Report Update
 
-No total, foram 63 cenários aprovados e já deixei os resultados e as evidências no ticket.
+Update the existing report:
 
-Não consegui validar integralmente o limite das 10.000 chamadas devido às limitações de acesso ao Redis e ao possível consumo da quota do TripAdvisor. É um ponto que ainda pretendo analisar com mais profundidade.
+`docs/SKIP-2431-QA-REPORT.md`
 
-Tendo em conta a validação funcional que realizei e os testes que já efetuaste ao mecanismo de rate limiting, achas que temos evidências suficientes para avançar com o ticket para Ready for Deploy?
+The final functional QA report must be concise, professional, written in English and consistent with the Jira validation comment.
+
+Include only the following successfully validated functionality:
+
+- Feature toggle ON/OFF.
+- Feature toggle changes without requiring redeployment.
+- Cache propagation during the OFF-to-ON transition.
+- Lazy loading of TripAdvisor ratings and reviews.
+- Absence of duplicate rating and review requests within the tested page views.
+- Bot detection.
+- Request validation.
+- Honeypot mechanism.
+- Properties with and without a TripAdvisor ID.
+- Desktop and mobile regression testing.
+
+## Successfully validated automated scenarios
+
+- Feature toggle OFF: 8.
+- Lazy loading and regression: 7.
+- Bot detection and request validation: 48.
+
+**Total: 63 successfully validated scenarios.**
+
+## Validation scope and limitations
+
+Functional, API and regression testing was performed in staging using Playwright.
+
+The daily limit of 10,000 requests was not fully validated due to Redis access limitations and potential TripAdvisor provider quota consumption. This requires further investigation.
+
+## QA conclusion
+
+Functional validation passed within the tested scope.
+
+Considering the functional validation performed and the developer's previous rate-limiting tests, final approval is subject to team confirmation.
+
+## Report requirements
+
+- Focus exclusively on the 63 successfully validated scenarios in the final functional validation report.
+- Do not include removed experimental tests or unrelated technical observations in this summary.
+- Preserve historical execution evidence and technical findings separately for traceability.
+- Include the relevant evidence, screenshots and reproduction commands for the retained tests.
+- Do not claim that a new 63/63 execution passed unless it was actually performed.
+- Do not claim that the 10,000-request limit was fully validated.
+- Do not modify the automated tests.
+- Do not execute additional tests.
+- Do not modify application code, database records or Redis counters.
+- Do not commit, push, merge or deploy.
+
+Update the report now and confirm the updated file path.
