@@ -1,25 +1,69 @@
-I have just manually enabled the following staging feature toggle:
+**QA Validation – Staging (SKIP-2431)**
 
-`IgluSki.ShowTripAdvisorReviews.staging = ON`
+Automated functional, API and regression testing was performed using Playwright.
 
-Record the current timestamp immediately and continue monitoring the OFF-to-ON transition.
+**Validation results:**
 
-Reuse the existing monitoring process if it is still running. Otherwise, restart the monitoring without losing the previous evidence.
+- ✅ Feature toggle ON/OFF working as expected.
+- ✅ Feature toggle changes applied without requiring a new deployment.
+- ✅ Cache propagation successfully observed during the OFF-to-ON transition.
+- ✅ TripAdvisor ratings and reviews loaded through lazy loading.
+- ✅ No duplicate rating or review requests observed within the tested page views.
+- ✅ Bot detection and request validation working as expected in the passed scenarios.
+- ✅ Honeypot mechanism validated.
+- ✅ Properties with and without a TripAdvisor ID validated.
+- ✅ Desktop and mobile regression testing (mobile emulation).
 
-Please:
+**Automated test results:**
 
-- Measure the cache propagation time from OFF to ON.
-- Verify that the TripAdvisor rating and reviews become available again.
-- Confirm that lazy loading works correctly.
-- Confirm that no duplicate rating or reviews requests are generated.
-- Validate desktop and mobile behaviour.
-- Preserve all Phase 1 evidence.
-- Investigate the previously observed HTTP 504 if sufficient evidence is available.
-- Continue with Phases 3 to 7 from the previous prompt, respecting the existing execution safeguards.
-- Prioritise the validation of the 10,000-request daily rate limit once the necessary isolation and observability prerequisites are established.
-- Avoid repeating tests that have already been successfully validated unless regression coverage is necessary.
-- Update the existing QA report with all new results and evidence.
+- Feature toggle OFF: 8/8 passed.
+- Lazy loading and regression: 7/7 passed.
+- Bot detection and request validation: 48/49 passed.
 
-Do not commit, push, merge, deploy, or modify database or Redis records.
+**Total: 63/64 tests passed.**
 
-Continue autonomously and only request my intervention if a genuine blocker requires manual action.
+**Scope:** Functional, API and regression testing in staging. The daily limit of 10,000 requests was not fully validated.
+
+**QA Result:** Functional validation passed within the tested scope.
+
+
+
+Review the existing SKIP-2431 automated tests, Playwright configuration, execution history, and `docs/SKIP-2431-QA-REPORT.md`.
+
+Provide the exact PowerShell command required to reproduce the automated test results documented in my Jira QA validation comment:
+
+- Feature toggle OFF: 8/8 passed.
+- Lazy loading and regression: 7/7 passed.
+- Bot detection and request validation: 48/49 passed.
+- Total: 63/64 tests passed.
+
+The execution must cover the existing tests related to:
+
+- Feature toggle ON/OFF.
+- Cache propagation from OFF to ON.
+- TripAdvisor ratings and reviews.
+- Lazy loading.
+- Duplicate request prevention.
+- Bot detection.
+- Request validation.
+- Honeypot mechanism.
+- Properties with and without a TripAdvisor ID.
+- Desktop and mobile emulation.
+
+Requirements:
+
+- Use the existing SKIP-2431 staging environment.
+- Use the existing test files, projects, configurations and environment variables.
+- Generate the Playwright HTML report and existing test evidence.
+- Exclude the 10,000-request volume test.
+- Do not exclude the previously failed test.
+- Do not modify any files.
+- Do not create additional tests.
+- Do not execute the commands yourself.
+- Do not commit, push, merge or deploy.
+
+Since I manually control the staging feature toggle, if separate commands are required for the ON and OFF states, provide them separately, in the correct execution order, with the required toggle state clearly identified.
+
+Do not claim that a single execution can reproduce historical cache propagation evidence if a manual toggle transition is required.
+
+Return only the exact PowerShell commands and, where necessary, the required feature toggle state. No additional explanations or summaries.
