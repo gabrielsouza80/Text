@@ -1,203 +1,287 @@
-# SKIP-2431 — TripAdvisor Rate Limiting | QA Automation
+# SKIP-2431 — TripAdvisor Rate Limiting — QA Automation Continuation and Complete Validation
 
-Act as a Senior QA Automation Engineer with expertise in Playwright, TypeScript, API testing, integration testing, Redis, network traffic analysis, and controlled load testing.
+Act as a Senior QA Automation Engineer with expertise in Playwright, TypeScript, REST APIs, Redis, rate limiting, integration testing, concurrency testing, and risk-based testing.
 
-Your responsibility is to analyse the existing automation framework, design and implement automated tests, and validate SKIP-2431 — Trip advisor > Add our own rate limiting — in the Iglu Ski staging environment.
+Continue the existing QA validation of SKIP-2431 within the AutomationIglu repository.
 
-## 1. Business Context
+Do not restart the implementation from scratch. Review, reuse, improve, and extend the existing automated tests and supporting files.
 
-The objective of this ticket is to restore TripAdvisor reviews on the Iglu Ski website while controlling the number of requests sent to the external TripAdvisor API, preventing unnecessary costs and reducing requests triggered by bots and crawlers.
+## 1. Current staging state — start here
 
-The original Jira Acceptance Criteria specifies approximately 1,200 requests per day. However, following internal clarification, the expected daily limit is now 10,000 requests. The User Story still needs to be updated accordingly.
+Immediately before sending this prompt, I manually disabled the following feature toggle:
 
-Use 10,000 requests as the working requirement for test preparation, while documenting the discrepancy with the current Jira Acceptance Criteria.
+`IgluSki.ShowTripAdvisorReviews.staging`
 
-## 2. Technical Requirements
+Previous state: ON.
+Current database state: OFF.
 
-Based on the technical meeting and the implementation presented by the developer:
+The application has an approximately 10-minute feature toggle cache.
 
-- Expected daily limit: 10,000 requests.
-- Provider rate limit: 10 requests per second.
-- Daily rate limiting is implemented using Redis.
-- Redis counter expiration window: 24 hours.
+Your first priority is to validate the cache propagation and the disabled state.
+
+Start monitoring immediately. Do not assume that the application reflects the database change instantly.
+
+I can manually enable or disable the staging feature toggle whenever necessary.
+
+When the OFF-state validation is complete, report the results and ask me to enable the toggle again. After I confirm that it has been enabled, validate cache propagation and feature recovery before continuing with the remaining tests.
+
+Do not modify the feature toggle yourself.
+
+## 2. Ticket context and requirements
+
+Ticket: SKIP-2431 — TripAdvisor > Add our own rate limiting.
+
+The Jira acceptance criteria currently mention approximately 1,200 requests per day. However, the technical meeting, implementation and subsequent clarification establish 10,000 requests per day as the intended limit.
+
+The User Story needs to be updated accordingly.
+
+Use 10,000 requests per day as the working requirement for QA validation, while documenting the existing Jira discrepancy.
+
+The implementation includes:
+
 - Environment-specific feature toggles.
-- Feature toggle cache duration: approximately 10 minutes.
-- Lazy loading of TripAdvisor ratings and reviews.
+- Approximately 10-minute feature toggle caching.
+- Lazy loading of TripAdvisor rating and reviews.
 - Bot detection based on User-Agent keywords.
-- Existing TripAdvisor content and visual presentation should remain unchanged.
+- Request validation mechanisms.
+- Redis-based daily rate limiting.
+- A 24-hour counter expiration window.
+- Prevention of additional provider requests after the daily limit is reached.
 
-The developer has already tested the Redis rate-limiting mechanism using a reduced limit of 10 requests and confirmed that the expiration and blocking mechanisms worked during development testing.
+The provider's Discover package documentation indicates:
 
-Independent QA validation is still required.
+- Maximum 10 requests per second.
+- Maximum 10,000 requests per 24-hour quota window.
+- The quota window is not necessarily reset at midnight.
 
-Do not assume that the provider's 10 requests-per-second limit is also enforced internally by the Iglu Ski application. Verify the implementation.
+Distinguish provider restrictions from rate limiting implemented internally by Iglu Ski.
 
-## 3. Test Environment and Reference Data
+## 3. Existing QA work
 
-**Environment:**
+Review the existing report:
 
-https://skip-2431.staging.igluski.com
+`docs/SKIP-2431-QA-REPORT.md`
 
-**Reference property provided by the developer:**
+Review and reuse the following files:
 
-https://skip-2431.staging.igluski.com/ski-resorts/italy/sauze-d-oulx/villa-cary-hotel_2541?holidayId=183059312&offerid=1881609970
+- `support/tripAdvisor.ts`
+- `support/taNetworkMonitor.ts`
+- `pages/tripAdvisor.page.ts`
+- `tests/fixtures/datajson/dataTA.json`
+- `tests/skip-2431-tripadvisor.spec.ts`
+- `tests/api/skip-2431-tripadvisor-gates.api.spec.ts`
+- `tests/api/skip-2431-volume.api.spec.ts`
+- `pages/utils/PageManager.ts`
+- `pages/utils/HelperBase.ts`
 
-- Property: Villa Cary Hotel
-- Property ID: 2541
-- Holiday ID: 183059312
-- Offer ID: 1881609970
-- Resort: Sauze d'Oulx
-- Country: Italy
+The previous execution reported:
 
-Properties containing a `propertyTripAdvisorId` are candidates for displaying TripAdvisor ratings and reviews.
+- 47/47 API gate tests passed.
+- Browser tests: 6 passed and 2 skipped, executed under both configured A/B variants.
+- Lazy loading validated.
+- Rating and reviews requests validated at application level.
+- Bot detection validated at application level.
+- Request validation mechanisms validated.
+- Mobile emulation passed.
+- Property page regression checks passed within the tested scope.
+- Daily rate-limit validation not executed.
+- Feature toggle OFF and cache propagation not executed.
+- Redis expiration, concurrency, environment isolation and failure handling not fully validated.
 
-### Feature Toggles
+Preserve all existing valid evidence.
 
-- `IgluSki.ShowTripAdvisorReviews.dev`
-- `IgluSki.ShowTripAdvisorReviews.staging`
-- `IgluSki.ShowTripAdvisorReviews.prod`
+Verify the previous results and identify which tests actually require re-execution.
 
-Database table:
+Do not repeat unnecessary provider requests.
 
-`Ski.dbo.FeatureToggle`
+## 4. Authorisation and execution restrictions
 
-Redis rate-limiting key presented during the meeting:
+I authorise automated QA testing against the SKIP-2431 staging environment, including controlled volume testing of the 10,000-request application limit.
 
-`tripadvisor-rate-limit`
+Primary environment:
 
-Relevant implementation files observed during the technical meeting:
+`https://skip-2431.staging.igluski.com`
 
-- `TripadvisorService.cs`
-- `RedisCacheStore.cs`
-- `ICacheStore.cs`
-- `Constants.cs`
-- `PropertyController.cs`
-- `PropertyPageViewModel.cs`
-- `Index.cshtml`
-- `holiday-details.ts`
-- `holiday-details-b.ts`
+You may create, modify and execute automated tests within the existing AutomationIglu framework.
 
-Verify the actual implementation, file paths, configuration, and behaviour before using these references.
+Mandatory restrictions:
 
-## 4. Mandatory Repository Analysis
+- Never execute tests against production.
+- Never change production data or configuration.
+- Never use production credentials or API keys for volume testing.
+- Do not modify application implementation code.
+- Do not modify Redis counters manually.
+- Do not reset or delete shared Redis keys.
+- Do not modify database records.
+- Use existing read-only database access where appropriate.
+- Do not expose credentials, tokens or sensitive information in reports.
+- Do not commit, push, merge or deploy anything.
+- Preserve existing user changes and unrelated tests.
+- Do not install unnecessary dependencies.
 
-Before implementing any tests:
+Before high-volume execution, verify whether staging has an isolated Redis counter and an independent provider quota, or whether an isolated simulated provider is available.
 
-1. Analyse the existing automation repository.
-2. Identify the current project structure, architecture, configurations, fixtures, helpers, utilities, Page Objects, and naming conventions.
-3. Identify existing tests related to Property Pages, TripAdvisor, API requests, feature toggles, and Redis.
-4. Reuse existing infrastructure wherever possible.
-5. Identify the actual endpoints used to retrieve TripAdvisor ratings and reviews.
-6. Determine which requests are made by the browser and which are made by the backend to the external provider.
-7. Analyse existing caching mechanisms.
-8. Identify relevant A/B experiments and Property Page variants.
-9. Determine whether authorised access to Redis, SQL, backend logs, and monitoring tools is available.
-10. Identify the most reliable way to collect evidence of actual outbound TripAdvisor requests.
+Separate feature toggle records do not establish Redis or provider quota isolation.
 
-Do not invent endpoints, selectors, credentials, response structures, configurations, or expected behaviours.
+Do not deliberately exhaust a shared external provider quota.
 
-Do not create a new automation framework if an existing framework can be extended.
+If the live provider cannot safely support the complete boundary test, execute the application-level boundary test using an available isolated test environment or a simulated provider, preserving the real Redis rate-limiting implementation.
 
-## 5. Mandatory Test Scenarios
+Do not silently replace the actual rate limiter with a mock and claim that the real implementation was validated.
 
-### TC01 — Feature Toggle Enabled
+## 5. Phase 1 — Feature toggle OFF and cache propagation
 
-Precondition: The staging feature toggle is enabled and its cached configuration has been refreshed.
-
-Validate that:
-
-- A property containing a valid TripAdvisor ID can display TripAdvisor information.
-- Ratings are displayed correctly.
-- Reviews are displayed correctly.
-- The necessary requests are triggered.
-- The integration does not generate unexpected errors.
-- Existing Property Page functionality remains operational.
-
-### TC02 — Feature Toggle Disabled
-
-Precondition: The staging feature toggle is disabled and its cached configuration has been refreshed.
-
-Validate that:
-
-- TripAdvisor ratings are not displayed.
-- TripAdvisor reviews are not displayed.
-- Scrolling through the Property Page does not trigger unnecessary TripAdvisor requests.
-- No external TripAdvisor requests are generated by the disabled functionality.
-- The remaining Property Page functionality continues to work.
-
-If QA does not have authorised access to modify the feature toggle, prepare the automated test and document the required precondition.
-
-### TC03 — Feature Toggle Cache and Configuration Changes
+Execute this phase immediately.
 
 Validate:
 
-- ON to OFF transition.
-- OFF to ON transition.
-- Configuration changes become effective within the expected cache period.
-- Changes do not require a new deployment.
-- Stale configuration is not retained beyond the expected cache duration.
+1. Record the initial application state and first observation timestamp.
+2. Monitor the TripAdvisor feature after the database toggle was disabled.
+3. Measure the observed cache propagation time.
+4. Verify that the TripAdvisor rating badge disappears.
+5. Verify that the TripAdvisor reviews section disappears.
+6. Verify that scrolling does not trigger rating or reviews requests.
+7. Verify that interacting with the page does not trigger unnecessary TripAdvisor requests.
+8. Verify that the remaining property page continues to function normally.
+9. Validate desktop and mobile behaviour.
+10. Validate both available property page variants where genuinely accessible.
+11. Verify properties with and without a TripAdvisor ID.
+12. Capture screenshots, timestamps and network evidence.
 
-The expected cache duration is approximately 10 minutes.
+Use the existing TA06 and TA07 tests where appropriate.
 
-Prefer controlled polling with an appropriate timeout rather than unnecessary fixed waits.
+Avoid unnecessary polling requests. Prefer monitoring application state without triggering provider calls.
 
-### TC04 — Lazy Loading
+If the cache has already expired before monitoring begins, report the observed OFF state but do not claim that the exact propagation duration was measured.
 
-With the feature toggle enabled:
+Once this phase is completed, stop and request that I manually enable the staging feature toggle again.
 
-1. Start monitoring network traffic before navigating to the Property Page.
-2. Open a property containing TripAdvisor information.
-3. Confirm that TripAdvisor requests are not triggered prematurely.
-4. Scroll towards the TripAdvisor rating section.
-5. Validate that the first expected request is triggered.
-6. Continue scrolling towards the reviews section or perform the required interaction.
-7. Validate that the second expected request is triggered.
-8. Scroll back up and down again.
-9. Check for duplicate or unnecessary requests.
-10. Confirm that the displayed information is correct.
+## 6. Phase 2 — Feature toggle ON and recovery
 
-According to the technical demonstration, a property may generate two requests as the customer scrolls through the relevant sections.
+After I confirm that the toggle has been enabled:
 
-Do not assume that every property navigation always generates exactly two external API requests. Verify the actual triggers and account for caching.
+- Record the reactivation timestamp.
+- Validate cache propagation from OFF to ON.
+- Verify that the rating badge and reviews section become available again.
+- Verify that valid rating and reviews data are displayed.
+- Confirm that lazy loading is restored.
+- Confirm that the property page continues working correctly.
+- Validate that no duplicate rating or reviews requests occur.
+- Repeat relevant checks on desktop and mobile.
+- Capture screenshots, network logs and timestamps.
 
-### TC05 — Bot Detection
+Do not assume successful recovery until it has been observed.
 
-Implement parameterised tests using representative bot User-Agents.
+## 7. Phase 3 — Lazy loading and functional regression
 
-The keyword list presented during the technical meeting includes:
+Use the reference property provided during the technical meeting:
 
-- bot
-- crawler
-- spider
-- slurp
-- search
-- fetch
-- scan
-- monitor
-- archive
-- index
-- scrape
-- audit
-- applebot
+Villa Cary Hotel — Sauze d'Oulx, Italy.
 
-Verify the actual keyword list in the implementation.
+Reference URL:
 
-Validate that:
+`https://skip-2431.staging.igluski.com/ski-resorts/italy/sauze-d-oulx/villa-cary-hotel_2541?holidayId=183059312&offerid=1881609970`
 
-- Detected bots do not generate outbound TripAdvisor API requests.
-- Normal browser User-Agents continue to access TripAdvisor ratings and reviews.
-- Relevant uppercase, lowercase, and mixed-case combinations are handled correctly.
-- Legitimate browser User-Agents are not incorrectly classified as bots.
-- The Property Page remains functional when TripAdvisor requests are blocked.
-- Any additional anti-bot mechanisms observed in the implementation behave as expected.
+Verify the reference data before using it.
 
-### TC06 — Daily Rate Limit
+Validate the following scenarios:
 
-Validate the 10,000-request daily limit using boundary value analysis.
+- Initial page load before the TripAdvisor elements enter the viewport.
+- Scroll until the rating badge enters the viewport.
+- Confirm one rating request.
+- Continue scrolling until the reviews section enters the viewport.
+- Confirm one reviews request.
+- Scroll back and forth without generating duplicate requests.
+- Click the rating badge to navigate to reviews.
+- Refresh the property page.
+- Navigate to a different property with TripAdvisor data.
+- Navigate to a property without a TripAdvisor ID.
+- Verify desktop and mobile layouts.
+- Verify that unrelated property page functionality remains unaffected.
 
-Mandatory boundary scenarios:
+Distinguish internal token requests, internal rating/reviews requests and actual outbound provider requests.
 
-| Request number | Expected result |
+Do not count every browser network request as a TripAdvisor provider request.
+
+The previous report indicates that both configured A/B modes served `holiday-details-b` rather than exercising both scripts.
+
+Investigate whether the alternative script is accessible in staging. If it is not, document the coverage limitation instead of claiming that both implementations passed.
+
+## 8. Phase 4 — Bot detection and request validation
+
+Review and reuse the existing 47 API gate tests.
+
+Validate the existing implementation against:
+
+- All 13 configured bot keywords.
+- Lowercase, uppercase and mixed-case User-Agent values.
+- Representative crawler User-Agents.
+- Normal desktop and mobile browser User-Agents.
+- Missing or empty User-Agent.
+- Missing required request headers.
+- Missing, invalid and mismatched validation tokens.
+- Honeypot behaviour.
+- Properties without valid TripAdvisor identifiers.
+
+Verify that rejected requests are handled gracefully and that legitimate users continue to access the feature.
+
+Use backend evidence, where available, to establish whether rejected requests actually produce zero outbound provider calls.
+
+A browser-level 403 or an empty reviews section does not independently prove zero outbound provider requests.
+
+Do not perform quota-exhaustion or bot-protection bypass experiments against the live external provider.
+
+Review previous security findings using existing evidence and isolated testing where appropriate.
+
+## 9. Phase 5 — Complete daily rate-limit validation
+
+This is the principal outstanding acceptance criterion.
+
+The expected application limit is 10,000 requests within a 24-hour counter window.
+
+Review the current implementation in:
+
+- `RedisCacheStore.cs`
+- `TripadvisorService.cs`
+
+The previous report identified the Redis key:
+
+`tripadvisor-rate-limit`
+
+The previous implementation analysis indicates:
+
+- The counter increments before the provider call.
+- Expiration is assigned when the counter first reaches 1.
+- The configured window is 24 hours.
+- Requests are blocked when the counter exceeds 10,000.
+
+Verify whether this remains accurate in the version deployed to staging.
+
+### 9.1 Test strategy
+
+Improve the existing volume test:
+
+`tests/api/skip-2431-volume.api.spec.ts`
+
+The existing test has a maximum execution budget of 200 requests.
+
+Extend it to support a controlled full-boundary validation of 10,000 requests when safe isolation and the necessary observability have been established.
+
+Do not assume that the starting counter is zero.
+
+Do not manipulate an existing shared Redis counter to reach the boundary.
+
+Use a dedicated test counter or isolated environment if available, without changing production or shared staging data.
+
+Prefer direct integration-level automation for validating the rate limiter efficiently.
+
+Use browser automation for functional validation and representative end-to-end coverage rather than opening thousands of browser instances unnecessarily.
+
+### 9.2 Boundary value analysis
+
+Validate the following counter positions:
+
+| Counter position | Expected rate-limiter decision |
 |---|---|
 | 9,998 | Allowed |
 | 9,999 | Allowed |
@@ -205,397 +289,220 @@ Mandatory boundary scenarios:
 | 10,001 | Blocked |
 | 10,002 | Blocked |
 
-Validate that:
+Allowed means that the application's daily rate limiter does not prevent the request. It does not guarantee that the provider returns a successful response.
 
-- Requests are permitted until the configured limit is reached.
-- The first request exceeding the limit is blocked.
-- Subsequent requests remain blocked until the rate-limiting window expires.
-- The application blocks requests before sending them to the external provider.
-- The limit is applied consistently across different properties.
-- Refreshing the browser or opening a new browser session does not reset a shared daily limit.
-- Blocked TripAdvisor requests do not break the Property Page.
+Verify whether:
 
-Consider the existing Redis counter value before execution.
+- Exactly 10,000 eligible attempts can pass the application rate limiter within a fresh window.
+- Attempt 10,001 is blocked internally.
+- Further attempts remain blocked.
+- Blocked attempts do not generate outbound provider calls.
+- The application continues functioning when TripAdvisor content is unavailable.
+- The counter behaves consistently with its documented implementation.
+- Both rating and reviews requests are protected by the same intended limit.
 
-Do not assume that the counter starts at zero.
+### 9.3 Controlled volume safeguards
 
-Distinguish between attempted requests counted internally and actual outbound requests sent to TripAdvisor.
+Implement explicit execution safeguards:
 
-### TC07 — Concurrent Requests and Race Conditions
+- Strict staging or isolated-test environment allowlist.
+- Configurable maximum request budget.
+- Configurable request rate.
+- Controlled concurrency.
+- No automatic retries during volume execution.
+- Progress reporting.
+- Request and response logging without sensitive information.
+- Stop conditions for unexpected failures.
+- Immediate stop on unexpected provider quota errors.
+- No unrestricted or infinite execution loops.
 
-Validate the rate-limiting mechanism when multiple users or browser sessions generate requests concurrently.
+For real provider traffic, account for all rating, reviews and other outbound requests when calculating the request rate.
 
-Prioritise concurrent requests close to the daily limit.
+Keep real provider traffic below the documented provider limit and within the confirmed available test quota.
 
-Verify:
+Concurrency and full-boundary tests should preferably use an isolated provider simulation so the application limiter can be tested independently of external provider limits.
 
-- Counter consistency.
-- Correct handling of simultaneous requests.
-- No outbound requests exceeding the configured daily limit.
-- Consistent behaviour across application instances, where applicable.
-- No race conditions that allow additional external requests.
-- Correct application behaviour after the limit is reached.
+If the provider reaches its own quota before the application limiter is proven, do not classify that as successful application rate-limit validation.
 
-Use an isolated test environment, a simulated provider, or another authorised controlled integration strategy.
+### 9.4 Evidence
 
-### TC08 — Redis Counter Expiration
+Collect:
 
-Validate that:
+- Starting counter value, where accessible.
+- Ending counter value.
+- Number of test requests.
+- Number of requests allowed.
+- Number of requests blocked.
+- Actual outbound provider calls, where observable.
+- Request rate.
+- HTTP response distribution.
+- Execution duration.
+- Evidence for the exact limit boundary.
+- Unexpected errors.
+- Behaviour of rating and reviews after the limit is reached.
 
-- The counter is created correctly.
-- The expiration window is applied correctly.
-- Subsequent requests do not incorrectly extend the expiration window.
-- New requests are permitted after expiration.
-- A new rate-limiting window starts correctly.
-- The application does not permanently block requests after reaching the limit.
+Generate a machine-readable execution report.
 
-The expected expiration window is 24 hours.
+If Redis or backend observability is unavailable, clearly identify the remaining evidence gap.
 
-Do not assume that the counter resets at midnight.
+## 10. Phase 6 — Redis expiration, concurrency and resilience
 
-Pay particular attention to the implementation that increments the counter and sets its expiration on the first request.
+Where an authorised isolated environment and suitable observability are available, validate:
 
-Investigate the potential risk of a counter being created without an expiration if a failure occurs between those two operations.
+- The counter receives a 24-hour expiration.
+- Subsequent requests do not unintentionally extend the expiration window.
+- The counter resets after expiration.
+- Requests become available again after the window expires.
+- Concurrent requests close to the limit do not allow additional requests beyond the configured threshold.
+- Multiple application instances respect the intended shared counter.
+- Redis failures are handled without breaking the property page.
+- Provider errors, timeouts and HTTP 429 responses are handled gracefully.
+- Environment isolation behaves as intended.
 
-Use isolated integration tests with a reduced expiration window where possible and authorised.
+Review the previous finding concerning separate Redis increment and expiration operations.
 
-### TC09 — Environment Isolation
+Determine whether an interruption between those operations could leave a counter without expiration.
 
-Validate, where access permits:
+Do not intentionally interrupt a shared Redis service or simulate infrastructure failures in a shared environment.
 
-- The development feature toggle is independent of staging.
-- The staging feature toggle is independent of production.
-- Staging configuration changes do not affect production.
-- Redis counters are isolated appropriately.
-- Provider quota isolation is understood and documented.
+Use isolated testing, existing integration tests or developer-supported fault injection.
 
-Separate feature toggle records do not, by themselves, prove that Redis counters or external API quotas are also isolated.
+Clearly distinguish dynamically verified behaviour from code-review findings.
 
-Do not modify production configuration or execute tests against production.
+## 11. Phase 7 — Review previous defects and technical risks
 
-### TC10 — Failure Handling and Fallback
+Reassess all findings from the previous QA report:
 
-Where supported by the test infrastructure, simulate:
+- D1 — Potential automated quota consumption despite bot filtering.
+- D2 — Validation tokens issued for unexpected location IDs.
+- R1 — Redis increment and expiration are not atomic.
+- R2 — The counter represents attempts rather than confirmed provider calls.
+- R3 — No internal 10-requests-per-second limiter was identified.
+- R4 — Uncertainty regarding rate-limit coverage for both rating and reviews.
+- R5 — TripAdvisor content becomes unavailable when Redis fails.
+- C1 — Jira acceptance criteria mention 1,200 requests instead of 10,000.
+- O1 — Existing property page observation outside the ticket scope.
 
-- Redis unavailability.
-- Redis timeout.
-- TripAdvisor API timeout.
-- HTTP 429 responses.
-- HTTP 500 responses.
-- Empty responses.
-- Invalid responses.
-- Unavailable ratings or reviews.
+For each finding, classify it as:
 
-Validate that:
+- Confirmed defect.
+- Potential defect.
+- Technical risk.
+- Requirement clarification.
+- Expected behaviour.
+- Out-of-scope observation.
+- Resolved.
+- Insufficient evidence.
 
-- The Property Page remains usable.
-- Customers can continue browsing the property.
-- Existing booking functionality remains available.
-- Unexpected failures are handled gracefully.
-- Errors are logged appropriately.
-- No unnecessary retries or uncontrolled external requests occur.
+Do not automatically classify every technical risk as a release-blocking defect.
 
-Verify the expected fail-open or fail-closed behaviour directly from the implementation before defining assertions.
+Provide supporting evidence, reproducibility, business impact, suggested severity and recommended next action.
 
-### TC11 — Property Page Regression
+## 12. Automation quality requirements
 
-Validate:
+Follow the existing AutomationIglu architecture and coding conventions.
 
-- Properties with a valid TripAdvisor ID.
-- Properties without a TripAdvisor ID.
-- Properties with no available reviews.
-- Multiple properties and resorts.
-- Navigation between properties.
-- Page refresh.
-- Desktop browsers.
-- Mobile browsers.
-- Relevant A/B Property Page variants.
-- Property descriptions.
-- Image gallery.
-- Property features.
-- Prices and availability.
-- Online Booking entry point.
+Use:
 
-Ensure that the TripAdvisor implementation does not introduce unrelated regressions.
-
-### TC12 — Provider Request Rate
-
-The provider permits a maximum of 10 requests per second according to the information presented during the technical meeting.
-
-Determine whether the application implements an additional internal per-second rate limiter.
-
-If implemented, prepare boundary tests around that limit using an isolated or simulated provider.
-
-If not implemented, document the provider restriction and the potential risk of HTTP 429 responses during concurrent traffic.
-
-Do not intentionally exceed the external provider's rate limit.
-
-## 6. Automation Strategy
-
-Use Playwright and TypeScript for browser-based automation, following the existing project standards.
-
-Use existing integration testing infrastructure for backend and Redis validation when available.
-
-Organise the tests into appropriate groups:
-
-- Smoke tests.
-- Functional tests.
-- API tests.
-- Integration tests.
-- Bot detection tests.
-- Cache tests.
-- Boundary value tests.
-- Concurrency tests.
-- Regression tests.
-- Controlled load tests.
-
-Apply the following quality standards:
-
-- Deterministic assertions.
+- Playwright and TypeScript.
+- Existing Page Object Model.
+- Existing fixtures.
+- Existing PageManager architecture.
+- Reusable helper functions.
+- Explicit assertions.
 - Parameterised test cases.
-- Reusable fixtures and helpers.
-- Stable selectors.
-- Proper test isolation.
-- Network request and response monitoring.
-- Appropriate timeouts.
-- Minimal reliance on fixed waits.
-- Clear failure messages.
-- Screenshots and traces on failure.
-- HTML and JSON reports, following existing repository standards.
+- Reliable network-based assertions.
+- Meaningful test names.
+- Structured evidence attachments.
 
 Avoid:
 
-- Duplicated code.
-- Unnecessary dependencies.
-- Flaky assertions.
-- Hardcoded assumptions about live holiday availability.
-- Tests that depend on execution order without justification.
-- Excessive retries that hide genuine failures.
-- Mocking the rate-limiting mechanism itself when that mechanism is the subject of the test.
+- Unnecessary hardcoded delays.
+- Excessive browser instances.
+- Duplicate helpers.
+- False-positive assertions.
+- Catching errors without failing the test.
+- Uncontrolled retries.
+- Unrelated framework modifications.
 
-## 7. Controlled Volume Testing
+Review the existing uncommitted `playwright.config.ts` change.
 
-The daily limit is an important acceptance requirement, but generating thousands of real external API calls could consume the provider's quota and generate unnecessary costs.
+Identify any incorrect base URL configuration, but do not silently overwrite unrelated user changes.
 
-The high-volume test suite must remain separate from normal automated execution.
+Run relevant TypeScript and test-discovery checks after updating the automation.
 
-Before executing any real high-volume test:
+## 13. Final test report
 
-- Confirm explicit authorisation.
-- Confirm that the target environment is isolated.
-- Confirm whether staging and production share the same external provider quota.
-- Confirm the current Redis counter value.
-- Confirm the remaining provider quota.
-- Respect the provider's request-rate restrictions.
-- Apply controlled concurrency.
-- Implement automatic interruption when unexpected failures or HTTP 429 responses occur.
-- Implement a strict maximum number of requests.
-- Prevent accidental execution against production.
+Update:
 
-Prefer isolated integration testing using the actual rate-limiting implementation with a simulated external provider.
-
-Do not modify the existing shared Redis counter to artificially reach the daily limit.
-
-If a real-volume test is necessary, implement it as a separate, explicitly enabled test suite that is disabled by default.
-
-Do not automatically execute thousands of real requests.
-
-## 8. Evidence and Observability
-
-For every relevant test, clearly distinguish:
-
-1. Browser requests to the Iglu Ski application.
-2. Backend requests to TripAdvisor.
-3. Responses served from cache.
-4. Requests blocked by the internal rate limiter.
-5. Requests blocked by bot detection.
-6. Requests rejected by the external provider.
-
-The absence of a TripAdvisor element in the UI is not sufficient evidence that the backend did not call TripAdvisor.
-
-Similarly, the absence of a browser request directly to TripAdvisor is not sufficient evidence that no backend request was made.
-
-Where authorised access is available, use:
-
-- Browser network logs.
-- Backend application logs.
-- Redis counter observations.
-- Redis expiration information.
-- Provider request metrics.
-- Existing monitoring infrastructure.
-- Playwright traces.
-- Screenshots.
-- Request and response evidence.
-
-If backend evidence is unavailable, explicitly document the limitation and do not claim that external requests were successfully blocked without sufficient evidence.
-
-Do not expose credentials, API keys, personal information, authentication tokens, or other sensitive information in test reports.
-
-## 9. Requirements Traceability
-
-Create a traceability matrix mapping each test case to its corresponding requirement.
+`docs/SKIP-2431-QA-REPORT.md`
 
 Include:
 
-- Original Jira Acceptance Criteria.
-- Updated daily limit communicated internally.
-- Feature toggle behaviour.
-- Lazy loading.
-- Bot detection.
-- Redis rate limiting.
-- Cache behaviour.
-- Environment isolation.
-- Provider constraints.
-- Regression coverage.
+1. Ticket scope and acceptance criteria.
+2. Environment and execution date.
+3. Reference test data.
+4. Requirement traceability matrix.
+5. All executed test cases.
+6. Expected versus actual results.
+7. Passed, failed, skipped and blocked scenarios.
+8. Feature toggle OFF and ON evidence.
+9. Cache propagation measurements.
+10. Lazy-loading validation.
+11. Bot detection and request-validation evidence.
+12. Daily rate-limit boundary results.
+13. Redis expiration and concurrency results.
+14. Desktop and mobile regression results.
+15. Confirmed defects and technical risks.
+16. External provider quota consumption, distinguishing measured values from estimates.
+17. Remaining manual validation.
+18. Files created or modified.
+19. Commands required to reproduce the tests.
+20. Final QA assessment.
 
-Clearly distinguish:
+Preserve previous valid evidence and distinguish new execution results from previous results.
 
-- Explicit acceptance requirements.
-- Requirements communicated during the technical meeting.
-- Additional risk-based QA scenarios.
-- Requirements that still need clarification.
+Generate an additional concise Jira-ready QA comment in English.
 
-## 10. Execution Restrictions
+Also provide a final explanation in Portuguese summarising what was tested, what passed, what failed, what remains blocked and whether the ticket is ready to progress.
 
-You are authorised to analyse the existing repository, prepare the test plan, implement automated tests, and execute safe tests against the authorised staging environment.
+## 14. Final approval criteria
 
-You are not authorised to:
+Do not declare SKIP-2431 fully validated merely because all executed automated tests passed.
 
-- Modify production.
-- Change production feature toggles.
-- Modify shared Redis counters.
-- Execute SQL scripts that modify data without explicit authorisation.
-- Change application configuration without authorisation.
-- Modify functional application code to make tests pass.
-- Deploy application components.
-- Create Git commits.
-- Push changes.
-- Merge branches.
-- Approve pull requests.
-- Install unnecessary dependencies.
-- Execute uncontrolled load tests.
-- Consume the external provider's quota unnecessarily.
+The principal acceptance criterion is the application's daily rate limit.
 
-If access or authorisation is missing, document the blocker and continue with other independent test scenarios.
+Use an appropriate final status:
 
-## 11. Test Documentation
+- PASS — Required acceptance criteria independently validated.
+- PARTIAL PASS — Some functionality validated, but required evidence remains outstanding.
+- FAIL — A confirmed acceptance criterion is not satisfied.
+- BLOCKED — Required validation cannot be completed because of unavailable access, infrastructure or evidence.
 
-Each test case must include:
+Clearly identify whether the 10,000-request limit was validated against the real application implementation.
 
-- Test Case ID.
-- Requirement reference.
-- Test title.
-- Objective.
-- Priority.
-- Preconditions.
-- Test data.
-- Execution steps.
-- Expected result.
-- Actual result.
-- Execution status.
-- Evidence.
-- Limitations or observations.
+Do not confuse provider enforcement with application enforcement.
 
-Use the following execution statuses:
+Do not claim successful testing of scenarios that were skipped, mocked at the wrong layer, inferred from source code or not executed.
 
-- PASS
-- FAIL
-- BLOCKED
-- NOT EXECUTED
+## 15. Execution order
 
-Never classify an unexecuted test as PASS.
+Follow this order:
 
-A test that only validates mocked frontend responses must not be reported as proof that the real backend rate limiter works.
+1. Immediately validate feature toggle OFF and cache propagation.
+2. Report results and request manual reactivation.
+3. Validate feature toggle ON and cache propagation.
+4. Complete relevant lazy-loading and regression scenarios.
+5. Review and complete bot detection and request validation.
+6. Establish safe volume-test conditions.
+7. Execute daily rate-limit boundary validation.
+8. Validate Redis expiration, concurrency and resilience where possible.
+9. Review all previous defects and risks.
+10. Update the complete QA report.
+11. Produce the Jira-ready comment and Portuguese summary.
 
-## 12. Deliverables
+Proceed autonomously whenever the necessary prerequisites are available.
 
-Provide:
+Do not stop for unnecessary questions. Request my intervention only when manual feature toggle changes, required access or another genuine execution prerequisite is missing.
 
-1. Existing automation framework analysis.
-2. Technical implementation analysis.
-3. Detailed test plan.
-4. Requirements traceability matrix.
-5. Implemented automated test cases.
-6. Required reusable fixtures and helpers.
-7. Test data and configuration documentation.
-8. Exact commands to execute each test suite.
-9. Separate execution instructions for controlled volume tests.
-10. Test execution report.
-11. Screenshots, traces, and relevant network evidence.
-12. Identified defects and potential risks.
-13. Blockers and technical limitations.
-14. Remaining manual validation requirements.
-15. Final QA assessment.
-
-All test names, source code comments, documentation, reports, and execution instructions must be written in English.
-
-## 13. Execution Order
-
-Follow this sequence:
-
-### Phase 1 — Discovery
-
-Analyse the repository, available infrastructure, existing tests, and implementation details.
-
-Identify missing information, technical dependencies, and potential risks.
-
-### Phase 2 — Test Design
-
-Create the test plan, prioritise scenarios, and establish requirements traceability.
-
-Apply equivalence partitioning, boundary value analysis, state transition testing, and risk-based testing where appropriate.
-
-### Phase 3 — Implementation
-
-Implement automated tests according to the existing repository standards.
-
-Reuse existing components and avoid unnecessary architectural changes.
-
-### Phase 4 — Safe Execution
-
-Execute the safe and authorised test scenarios.
-
-Start with:
-
-1. Feature toggle validation.
-2. Lazy loading.
-3. Bot detection.
-4. Property Page regression.
-5. Isolated rate-limiting tests.
-6. Cache and expiration tests.
-7. Controlled concurrency tests.
-
-Do not execute the real high-volume suite without explicit authorisation.
-
-### Phase 5 — Quality Review
-
-Review all implemented tests.
-
-Verify that assertions can detect actual defects rather than simply confirm that pages load successfully.
-
-Where feasible, use controlled negative tests or isolated fault injection to demonstrate that important assertions fail when expected behaviour is broken.
-
-### Phase 6 — Final Report
-
-Provide a detailed final summary containing:
-
-- Files created.
-- Files modified.
-- Tests implemented.
-- Tests executed.
-- Tests passed.
-- Tests failed.
-- Tests blocked.
-- Tests not executed.
-- Confirmed defects.
-- Potential risks.
-- Missing evidence.
-- Outstanding requirements.
-- Recommended next steps.
-- Final QA status.
-
-Do not declare SKIP-2431 fully validated if the daily rate limit has not been independently verified with sufficient evidence.
-
-The objective is not simply to produce passing automated tests. The objective is to create reliable tests capable of detecting genuine defects, preventing regressions, protecting the external API quota, and providing trustworthy evidence for the QA release decision.
-
-Begin with repository discovery and technical analysis, then proceed with implementation and safe execution.
+Start now with Phase 1. The staging feature toggle has just been disabled.
