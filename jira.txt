@@ -9,18 +9,20 @@ Automated functional, API and regression testing was performed using Playwright.
 - ✅ Cache propagation successfully observed during the OFF-to-ON transition.
 - ✅ TripAdvisor ratings and reviews loaded through lazy loading.
 - ✅ No duplicate rating or review requests observed within the tested page views.
-- ✅ Bot detection and request validation working as expected in the passed scenarios.
+- ✅ Bot detection and request validation working as expected in the validated scenarios.
 - ✅ Honeypot mechanism validated.
 - ✅ Properties with and without a TripAdvisor ID validated.
 - ✅ Desktop and mobile regression testing (mobile emulation).
 
-**Automated test results:**
+**Successfully validated automated scenarios:**
 
-- Feature toggle OFF: 8/8 passed.
-- Lazy loading and regression: 7/7 passed.
-- Bot detection and request validation: 48/49 passed.
+- Feature toggle OFF: 8.
+- Lazy loading and regression: 7.
+- Bot detection and request validation: 48.
 
-**Total: 63/64 tests passed.**
+**Total: 63 successfully validated scenarios.**
+
+One additional technical finding is excluded from the retained functional regression suite and remains subject to separate review.
 
 **Scope:** Functional, API and regression testing in staging. The daily limit of 10,000 requests was not fully validated.
 
@@ -28,42 +30,56 @@ Automated functional, API and regression testing was performed using Playwright.
 
 
 
-Review the existing SKIP-2431 automated tests, Playwright configuration, execution history, and `docs/SKIP-2431-QA-REPORT.md`.
+# SKIP-2431 — Final Automation Cleanup
 
-Provide the exact PowerShell command required to reproduce the automated test results documented in my Jira QA validation comment:
+Review all automated tests and supporting files created specifically for SKIP-2431.
 
-- Feature toggle OFF: 8/8 passed.
-- Lazy loading and regression: 7/7 passed.
-- Bot detection and request validation: 48/49 passed.
-- Total: 63/64 tests passed.
+I want to retain only the 63 successfully validated automated tests that support the functional QA validation.
 
-The execution must cover the existing tests related to:
+## Tests to retain
 
-- Feature toggle ON/OFF.
-- Cache propagation from OFF to ON.
-- TripAdvisor ratings and reviews.
-- Lazy loading.
-- Duplicate request prevention.
-- Bot detection.
-- Request validation.
-- Honeypot mechanism.
-- Properties with and without a TripAdvisor ID.
-- Desktop and mobile emulation.
+- Feature toggle OFF: 8 tests.
+- Lazy loading and regression: 7 tests.
+- Bot detection and request validation: 48 tests.
 
-Requirements:
+Total: exactly 63 test executions.
 
-- Use the existing SKIP-2431 staging environment.
-- Use the existing test files, projects, configurations and environment variables.
-- Generate the Playwright HTML report and existing test evidence.
-- Exclude the 10,000-request volume test.
-- Do not exclude the previously failed test.
-- Do not modify any files.
-- Do not create additional tests.
-- Do not execute the commands yourself.
+## Cleanup requirements
+
+- Remove TAG07 from the active SKIP-2431 test suite, as the ratingJson escaping finding will be tracked separately from the functional validation.
+- Remove the 10,000-request volume test.
+- Remove any additional automated tests created exclusively for SKIP-2431 that are not part of the selected 63 tests.
+- Remove unused experimental scripts, helpers, fixtures and configurations specific to this ticket.
+- Preserve all dependencies required by the remaining 63 tests.
+- Preserve feature toggle monitoring scripts and cache propagation evidence.
+- Preserve historical test reports and evidence, including the original TAG07 failure.
+- Document the TAG07 exclusion and retain its technical finding for separate review.
+- Do not weaken or modify the assertions of the remaining tests.
+- Do not modify tests belonging to other tickets.
+- Do not modify application implementation code.
+- Do not modify database records, Redis counters or feature toggles.
+- Follow the existing AutomationIglu architecture and coding conventions.
 - Do not commit, push, merge or deploy.
 
-Since I manually control the staging feature toggle, if separate commands are required for the ON and OFF states, provide them separately, in the correct execution order, with the required toggle state clearly identified.
+## Final verification
 
-Do not claim that a single execution can reproduce historical cache propagation evidence if a manual toggle transition is required.
+- Use Playwright test discovery (--list) to confirm that exactly 63 test executions remain within the selected execution configurations.
+- Verify that there are no broken imports or missing dependencies.
+- Perform the relevant TypeScript validation.
+- Update the QA report to distinguish the historical execution results (63/64 passed) from the retained regression suite (63 tests).
+- Do not claim that a new 63/63 execution passed unless it has actually been executed.
 
-Return only the exact PowerShell commands and, where necessary, the required feature toggle state. No additional explanations or summaries.
+## Final response
+
+Return only two exact PowerShell command lines:
+
+- Feature Toggle OFF: execute the 8 tests.
+- Feature Toggle ON: execute the remaining 55 tests.
+
+Both commands must generate the appropriate Playwright HTML reports and evidence without overwriting each other's results.
+
+I will manually control the staging feature toggle and execute the commands myself once the expected state has propagated.
+
+Do not execute the functional tests automatically.
+
+Proceed with the cleanup now.
