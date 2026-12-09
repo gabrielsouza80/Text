@@ -1,4 +1,5 @@
-I believe this group was created so we can work together on SKIP-2433, right? I thought it would be easier to share my findings here so we can discuss them together. 😊
+Hi Sian! 😊
 
+Luca asked me not to add the issues I find directly to the ticket during this first round of testing, so we can discuss them together before making any decisions.
 
-Hey Luca! As requested, I haven't added my findings to the ticket comments. I've shared them in the group Sian created instead, as I thought it would be easier for us to discuss everything together rather than sending individual messages. 😊
+To make communication easier, I've started sharing my findings in the group you created. Is that OK with you?
