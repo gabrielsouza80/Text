@@ -1,237 +1,41 @@
-SKIP-2431 — Dedicated Bot Detection Validation and Jira Evidence
+Obrigado, Márcio! Já consegui validar o Ski out na propriedade que me enviaste e confirmei também a consistência das três variantes entre os Search Cards e a Property Details.
 
-Act as a Senior QA Automation Engineer.
+Com os esclarecimentos sobre o comportamento em mobile e a apresentação das features, consegui concluir a validação. Vou passar o ticket.
 
-1. Context and objective
 
-Telmo has requested additional and more explicit QA evidence regarding the TripAdvisor bot detection mechanism implemented in SKIP-2431, as Sian and Niall have concerns regarding this functionality.
+QA Validation – Staging (SKIP-2462)
 
-The objective is to execute a dedicated automated test suite covering bot detection and produce clear, professional and traceable evidence that can be attached to the Jira ticket.
+Functional and regression testing was performed on the Search Cards to validate the new ski access features.
 
-Reuse the existing automation framework, test cases, helpers, network monitoring and previous QA report:
+Validation results:
 
-"docs/SKIP-2431-QA-REPORT.md"
+- ✅ Ski in/Ski out displayed correctly.
+- ✅ Ski in displayed correctly as an individual feature.
+- ✅ Ski out displayed correctly as an individual feature.
+- ✅ Consistency between Search Cards and Property Details confirmed for all three ski access variants.
+- ✅ No duplicate or conflicting ski access features observed on the tested properties.
+- ✅ Existing features remain visible alongside the new ski access features in the tested scenarios.
+- ✅ Properties without ski access features do not display the new labels.
 
-Do not repeat unrelated SKIP-2431 validation.
+Test evidence:
 
-2. Pre-execution checks
+Property| Feature displayed| Result
+Chalet Marie| Ski in/Ski out| PASS – Visual
+Chalet La Breche| Ski in/Ski out| PASS
+Boutique Hotel Martha| Ski in| PASS
+Beausite Park Hotel & Spa Jungfrau| Ski out| PASS
+Chalet Elisabetta| None| PASS
+Residence Elena| None| PASS
+Résidence Eden – Living Stone| None| PASS
 
-Before executing the tests:
+Additional clarifications:
 
-- Confirm that the target environment is the SKIP-2431 staging branch.
-- Identify the currently deployed version and compare it with the version previously tested on 04/12/2026.
-- Confirm that the staging TripAdvisor feature toggle is ON and that the application reflects this state.
-- Confirm that staging is healthy.
-- Preserve all previous test reports and evidence.
-- Do not modify the feature toggle, database or Redis.
-- If the feature toggle is OFF or the deployed version cannot be established, report the limitation and request my intervention where necessary.
+- The developer confirmed that Search Cards intentionally display only a subset of the available property features.
+- The absence of the features section on mobile Search Cards is expected behaviour.
+- The previously observed differences between Search Cards and Property Details were also reproduced in production and are not considered a regression introduced by this ticket.
 
-3. Execute only the bot detection tests
+QA Result: PASS
 
-Reuse the existing automated test cases covering the following scenarios.
+All three ski access variants have been successfully validated. No defects related to the acceptance criteria were identified within the tested scope.
 
-A. User-Agent keyword detection — TAG02
-
-Execute the existing 39 scenarios covering the 13 configured bot keywords in:
-
-- Lowercase.
-- Uppercase.
-- Mixed case.
-
-Validate that requests matching the implemented bot detection criteria are rejected with HTTP 403 and that a token is not issued.
-
-B. Known crawler detection — TAG03
-
-Execute the existing five crawler scenarios.
-
-Validate that requests identified as crawlers are rejected by the relevant TripAdvisor endpoints with HTTP 403, including the existing scenarios involving a valid token.
-
-C. Browser behaviour when a bot is detected — TA04
-
-Execute the existing browser-based bot simulation.
-
-Validate and collect explicit evidence that:
-
-- The property page loads successfully.
-- The remaining page content remains functional.
-- The TripAdvisor token request is rejected with HTTP 403.
-- No subsequent rating or reviews requests are observed in the browser.
-- The TripAdvisor rating badge is not displayed.
-- The TripAdvisor reviews widget is not displayed.
-
-D. Honeypot protection — TA03
-
-Execute the existing Honeypot test.
-
-Validate and collect evidence that:
-
-- The Honeypot mechanism prevents the browser from initiating the TripAdvisor requests in the tested scenario.
-- The rating and reviews are not displayed.
-- The remaining property page continues to function.
-
-Do not incorrectly describe the Honeypot as a backend HTTP 403 rejection. Explain that this mechanism prevents requests at frontend level.
-
-E. Normal browser and Playwright control scenarios
-
-Execute only the necessary existing control scenarios to demonstrate that legitimate browser requests and normal Playwright automation continue to work.
-
-Include the existing TAG01 control test and the minimum necessary browser scenario.
-
-Validate that:
-
-- Normal browser requests are accepted.
-- The normal Playwright execution is not automatically classified as a bot.
-- The token request returns HTTP 200.
-- TripAdvisor rating and reviews are displayed when the existing lazy-loading conditions are satisfied.
-
-Keep the number of real provider requests to the minimum necessary.
-
-Report these control scenarios separately from the 46 dedicated bot detection scenarios.
-
-4. Explicit evidence collection
-
-The previous report demonstrated the results, but Telmo has specifically requested clearer evidence that can be reviewed by stakeholders.
-
-For this dedicated execution, collect evidence for successful tests as well as failures.
-
-The evidence must include:
-
-- Screenshots of the normal browser scenario with TripAdvisor rating and reviews visible.
-- Screenshots of the simulated bot scenario showing the property page loaded without TripAdvisor rating and reviews.
-- Screenshots of the Honeypot scenario showing that the property page remains functional.
-- Network evidence showing HTTP 200 for the legitimate control scenario.
-- Network evidence showing HTTP 403 for rejected bot requests.
-- Evidence showing the absence of subsequent rating and reviews requests in the simulated bot browser scenario.
-- Test names, expected results, actual results and execution status.
-- Execution date, environment, deployed version and tested property references.
-
-Use existing Playwright attachment mechanisms where possible so that the evidence is visible directly inside the HTML report.
-
-Do not fabricate screenshots, network responses, test results or backend evidence.
-
-Do not expose API keys, authentication tokens, cookies, credentials, personal information or other sensitive data in screenshots, traces, logs or reports.
-
-5. Generate a dedicated Playwright HTML report
-
-Create a separate evidence directory for this execution:
-
-"evidence/skip-2431/bot-detection-validation-2026-12-09/"
-
-Generate a dedicated Playwright HTML report containing an "index.html" file.
-
-The report must be professionally organised and clearly distinguish:
-
-- Bot detection tests.
-- Known crawler tests.
-- Browser-based bot simulation.
-- Honeypot validation.
-- Normal browser and Playwright control scenarios.
-- Passed, failed, skipped and blocked scenarios.
-- Expected and actual results.
-- Screenshots and network attachments.
-
-Preserve all files required by the HTML report, including attachment directories. Package the complete report into a ZIP file so that it can be downloaded from Jira, extracted and opened locally.
-
-Do not assume that attaching "index.html" alone will preserve its screenshots or other dependencies.
-
-Additionally, generate a concise, stakeholder-friendly HTML summary explaining the main findings and linking to the detailed evidence, where supported.
-
-Do not overwrite previous execution evidence.
-
-6. Professional Jira QA comment
-
-Prepare a complete Jira comment in professional British English, suitable for Sian, Niall, Telmo and the development team.
-
-Use the following structure:
-
-QA Validation – Dedicated Bot Detection Testing (SKIP-2431)
-
-Objective
-
-Explain that additional automated validation was performed to provide explicit evidence of the implemented TripAdvisor bot detection mechanisms.
-
-How the mechanism works
-
-Explain that the application uses:
-
-- User-Agent keyword-based detection at backend level.
-- A Honeypot mechanism at frontend level.
-
-Explain that when a request is identified as a bot by the implemented criteria, TripAdvisor rating and reviews are not displayed in the tested scenarios, while the property page remains functional.
-
-Explain that the normal Playwright automation was not automatically identified as a bot and that the detection tests explicitly simulated bot characteristics.
-
-Validation results
-
-Include the actual results for:
-
-- All 13 configured bot keywords and their case variations.
-- Known crawler scenarios.
-- HTTP 403 rejection.
-- Absence of rating and reviews in the simulated bot browser scenario.
-- Honeypot protection.
-- Normal browser behaviour.
-- Normal Playwright behaviour.
-- Property page functionality.
-
-Automated test results
-
-Provide the actual execution totals, separating the 46 dedicated bot detection scenarios from the additional control scenarios.
-
-Do not automatically report 46/46 PASS based on the previous execution. Use the actual results of this new execution.
-
-Technical limitations
-
-Clearly explain that the implemented mechanism detects specific bot characteristics rather than all forms of automation.
-
-Distinguish between:
-
-- HTTP responses and browser network behaviour directly verified through automation.
-- Absence of external TripAdvisor calls inferred from source code.
-- Backend or provider behaviour not independently verified due to the lack of logs or metrics.
-
-Explain that the daily rate limiter remains an additional protection mechanism against excessive provider requests.
-
-The required business limit is now 1,200 requests per day. Its implementation and boundary validation are outside the scope of this dedicated execution.
-
-Evidence
-
-Reference the dedicated Playwright HTML report, screenshots, network evidence and ZIP attachment.
-
-QA Result
-
-Provide an accurate conclusion based exclusively on the new execution results and the tested scope.
-
-7. Execution restrictions
-
-- Execute only the relevant bot detection, Honeypot and necessary control tests.
-- Do not execute the 1,200-request or 10,000-request volume tests.
-- Do not execute load, stress or quota exhaustion tests.
-- Do not send requests to production.
-- Do not modify application source code.
-- Do not modify the database or Redis.
-- Do not change the feature toggle.
-- Do not weaken existing assertions to obtain passing results.
-- Reuse the current automation architecture.
-- Only make minimal, isolated automation or reporting changes if necessary to capture explicit evidence.
-- Do not commit, push, merge or deploy.
-- Do not change the Jira ticket status.
-
-8. Final deliverables
-
-After completing the execution, provide:
-
-1. Actual automated test results.
-2. The complete path to the dedicated Playwright "index.html".
-3. The complete path to the ZIP report ready for Jira attachment.
-4. The location of the screenshots and network evidence.
-5. The final professional Jira comment in English.
-6. A short summary in Portuguese explaining the results and any limitations.
-7. The exact PowerShell command used to execute these tests.
-8. A list of any automation or reporting files modified.
-
-If authenticated Jira access and attachment functionality are available, publish the QA comment and attach the complete evidence package exclusively to SKIP-2431, without changing its status or editing previous comments.
-
-If Jira access is unavailable, provide the complete comment and attachment paths so that I can publish them manually.
-
-Proceed autonomously within the authorised staging scope. Report any genuine blockers without inventing evidence.
+Ready for Deploy.
