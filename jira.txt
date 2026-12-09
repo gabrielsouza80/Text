@@ -1,39 +1,7 @@
-SKIP-2431 — Final QA Validation Update
+Márcio, relativamente ao 2431, já revalidei a deteção de bots, o Honeypot e os cenários de controlo, com 48/48 testes aprovados, assim como a regressão direcionada, com 8/8 testes aprovados.
 
-Based on the automated tests already executed and the source code review completed on 09/12/2026, prepare a concise final QA validation comment in professional English for Jira.
+Confirmei também através da análise do código que o limite foi alterado para 1.200 requests por dia, com uma janela de 24 horas e um contador partilhado entre rating e reviews.
 
-Include only the following:
+Não executei a validação completa do limite diário devido ao risco de consumir a quota real da API do TripAdvisor.
 
-Validation results:
-
-- Bot detection, Honeypot and control scenarios successfully revalidated: 48/48 tests passed.
-- Targeted regression testing: 8/8 tests passed.
-- Source code review confirmed that the daily rate limit was changed from 10,000 to 1,200 requests.
-- A 24-hour rate-limiting window was confirmed through source code review.
-- Rating and reviews share the same rate-limiting counter, as confirmed through source code review.
-
-Validation limitation:
-
-Clearly explain that the full runtime validation of the 1,200-request daily limit was not performed due to the lack of an isolated testing environment and the potential risk of consuming the actual TripAdvisor API quota.
-
-Distinguish between behaviour confirmed through automated testing and implementation confirmed through source code review.
-
-QA result:
-
-Functional validation passed within the successfully tested scope. The updated daily rate limit was confirmed through source code review but was not independently validated at runtime.
-
-Do not repeat the previously executed tests.
-
-Do not generate additional requests to the TripAdvisor API.
-
-Do not claim that the daily rate limit was fully validated or that all executed tests passed globally.
-
-Preserve all previous comments, reports and evidence, including the historical TAG07 failure.
-
-Reference the existing evidence where appropriate.
-
-Do not change the ticket status.
-
-Publish only a concise additional QA comment on SKIP-2431, without duplicating the extensive technical documentation already published.
-
-Provide a Portuguese translation of the published comment in your final response.
+Conseguiste validar o funcionamento do rate limiting após a alteração para 1.200 requests? Tendo em conta as validações realizadas, achas que podemos avançar com o ticket?
