@@ -1,7 +1,7 @@
-Márcio, relativamente ao 2431, já revalidei a deteção de bots, o Honeypot e os cenários de controlo, com 48/48 testes aprovados, assim como a regressão direcionada, com 8/8 testes aprovados.
+Hi Luca, just a quick update on SKIP-2433.
 
-Confirmei também através da análise do código que o limite foi alterado para 1.200 requests por dia, com uma janela de 24 horas e um contador partilhado entre rating e reviews.
+I've synced your branch with master, but unfortunately, the deployment of release 2.667.7530-SKIP-2433 to staging has failed. I've tried several times, but it keeps failing.
 
-Não executei a validação completa do limite diário devido ao risco de consumir a quota real da API do TripAdvisor.
+Could you please take a look so I can proceed with the first round of testing?
 
-Conseguiste validar o funcionamento do rate limiting após a alteração para 1.200 requests? Tendo em conta as validações realizadas, achas que podemos avançar com o ticket?
+Thanks!
