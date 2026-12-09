@@ -1,74 +1,237 @@
-SKIP-2431 — Bot Detection and Automation Validation Review
+SKIP-2431 — Dedicated Bot Detection Validation and Jira Evidence
 
 Act as a Senior QA Automation Engineer.
 
-Review the existing SKIP-2431 application source code, automated Playwright tests, network evidence and the QA report:
+1. Context and objective
+
+Telmo has requested additional and more explicit QA evidence regarding the TripAdvisor bot detection mechanism implemented in SKIP-2431, as Sian and Niall have concerns regarding this functionality.
+
+The objective is to execute a dedicated automated test suite covering bot detection and produce clear, professional and traceable evidence that can be attached to the Jira ticket.
+
+Reuse the existing automation framework, test cases, helpers, network monitoring and previous QA report:
 
 "docs/SKIP-2431-QA-REPORT.md"
 
-My colleague asked me the following questions:
+Do not repeat unrelated SKIP-2431 validation.
 
-- Does TripAdvisor rating and reviews appear when the visitor is identified as a bot?
-- Did the bot detection mechanism detect our Playwright automation?
+2. Pre-execution checks
 
-I need to understand exactly how the implemented bot detection mechanism works and what our previous automated tests actually validated.
+Before executing the tests:
 
-Please investigate and explain:
+- Confirm that the target environment is the SKIP-2431 staging branch.
+- Identify the currently deployed version and compare it with the version previously tested on 04/12/2026.
+- Confirm that the staging TripAdvisor feature toggle is ON and that the application reflects this state.
+- Confirm that staging is healthy.
+- Preserve all previous test reports and evidence.
+- Do not modify the feature toggle, database or Redis.
+- If the feature toggle is OFF or the deployed version cannot be established, report the limitation and request my intervention where necessary.
 
-1. Bot detection implementation
+3. Execute only the bot detection tests
 
-- How does the application identify a bot?
-- Which detection mechanisms are implemented?
-- What is the role of the User-Agent?
-- What is the role of the Honeypot?
-- Is detection performed on the frontend, backend or both?
-- What happens when a visitor is identified as a bot?
-- Are the rating and reviews hidden, or are only the requests blocked?
-- What HTTP response is returned when a bot request is rejected?
-- Does the rejection occur before any external TripAdvisor API call?
+Reuse the existing automated test cases covering the following scenarios.
 
-2. Playwright automation
+A. User-Agent keyword detection — TAG02
 
-- Was our normal Playwright automation automatically identified as a bot?
-- Did our tests explicitly simulate bot User-Agents?
-- What was the difference between the normal browser tests and the simulated bot tests?
-- Did the TripAdvisor rating and reviews appear during normal automated browser execution?
-- Did the rating and reviews appear during the simulated bot scenarios?
-- Did we verify both the UI behaviour and the API responses?
+Execute the existing 39 scenarios covering the 13 configured bot keywords in:
 
-3. Existing test evidence
+- Lowercase.
+- Uppercase.
+- Mixed case.
 
-Review the previous execution results and identify:
+Validate that requests matching the implemented bot detection criteria are rejected with HTTP 403 and that a token is not issued.
 
-- The exact automated test cases covering bot detection.
-- The number of bot detection tests executed and their results.
-- The relevant screenshots and network evidence.
-- The actual HTTP responses observed.
-- Whether zero outbound TripAdvisor requests were directly verified or only inferred from source code.
-- Whether the tests demonstrated detection of automation itself or detection of explicitly simulated bot characteristics.
+B. Known crawler detection — TAG03
 
-Distinguish bot detection tests from the other request validation tests. Do not describe all 48 passed API scenarios as bot detection tests if they cover different mechanisms.
+Execute the existing five crawler scenarios.
 
-4. Final explanation
+Validate that requests identified as crawlers are rejected by the relevant TripAdvisor endpoints with HTTP 403, including the existing scenarios involving a valid token.
 
-Provide:
+C. Browser behaviour when a bot is detected — TA04
 
-- A clear technical explanation of how bot detection works.
-- What was successfully validated through automation.
-- What was not independently validated.
-- Relevant source code file names, methods and line references.
-- Relevant automated test names and results.
-- A short, natural message in Portuguese that I can send directly to Telmo on WhatsApp, answering his two questions.
+Execute the existing browser-based bot simulation.
 
-Restrictions
+Validate and collect explicit evidence that:
 
-- Do not modify any files.
-- Do not create additional tests.
-- Do not execute additional requests against staging or production.
+- The property page loads successfully.
+- The remaining page content remains functional.
+- The TripAdvisor token request is rejected with HTTP 403.
+- No subsequent rating or reviews requests are observed in the browser.
+- The TripAdvisor rating badge is not displayed.
+- The TripAdvisor reviews widget is not displayed.
+
+D. Honeypot protection — TA03
+
+Execute the existing Honeypot test.
+
+Validate and collect evidence that:
+
+- The Honeypot mechanism prevents the browser from initiating the TripAdvisor requests in the tested scenario.
+- The rating and reviews are not displayed.
+- The remaining property page continues to function.
+
+Do not incorrectly describe the Honeypot as a backend HTTP 403 rejection. Explain that this mechanism prevents requests at frontend level.
+
+E. Normal browser and Playwright control scenarios
+
+Execute only the necessary existing control scenarios to demonstrate that legitimate browser requests and normal Playwright automation continue to work.
+
+Include the existing TAG01 control test and the minimum necessary browser scenario.
+
+Validate that:
+
+- Normal browser requests are accepted.
+- The normal Playwright execution is not automatically classified as a bot.
+- The token request returns HTTP 200.
+- TripAdvisor rating and reviews are displayed when the existing lazy-loading conditions are satisfied.
+
+Keep the number of real provider requests to the minimum necessary.
+
+Report these control scenarios separately from the 46 dedicated bot detection scenarios.
+
+4. Explicit evidence collection
+
+The previous report demonstrated the results, but Telmo has specifically requested clearer evidence that can be reviewed by stakeholders.
+
+For this dedicated execution, collect evidence for successful tests as well as failures.
+
+The evidence must include:
+
+- Screenshots of the normal browser scenario with TripAdvisor rating and reviews visible.
+- Screenshots of the simulated bot scenario showing the property page loaded without TripAdvisor rating and reviews.
+- Screenshots of the Honeypot scenario showing that the property page remains functional.
+- Network evidence showing HTTP 200 for the legitimate control scenario.
+- Network evidence showing HTTP 403 for rejected bot requests.
+- Evidence showing the absence of subsequent rating and reviews requests in the simulated bot browser scenario.
+- Test names, expected results, actual results and execution status.
+- Execution date, environment, deployed version and tested property references.
+
+Use existing Playwright attachment mechanisms where possible so that the evidence is visible directly inside the HTML report.
+
+Do not fabricate screenshots, network responses, test results or backend evidence.
+
+Do not expose API keys, authentication tokens, cookies, credentials, personal information or other sensitive data in screenshots, traces, logs or reports.
+
+5. Generate a dedicated Playwright HTML report
+
+Create a separate evidence directory for this execution:
+
+"evidence/skip-2431/bot-detection-validation-2026-12-09/"
+
+Generate a dedicated Playwright HTML report containing an "index.html" file.
+
+The report must be professionally organised and clearly distinguish:
+
+- Bot detection tests.
+- Known crawler tests.
+- Browser-based bot simulation.
+- Honeypot validation.
+- Normal browser and Playwright control scenarios.
+- Passed, failed, skipped and blocked scenarios.
+- Expected and actual results.
+- Screenshots and network attachments.
+
+Preserve all files required by the HTML report, including attachment directories. Package the complete report into a ZIP file so that it can be downloaded from Jira, extracted and opened locally.
+
+Do not assume that attaching "index.html" alone will preserve its screenshots or other dependencies.
+
+Additionally, generate a concise, stakeholder-friendly HTML summary explaining the main findings and linking to the detailed evidence, where supported.
+
+Do not overwrite previous execution evidence.
+
+6. Professional Jira QA comment
+
+Prepare a complete Jira comment in professional British English, suitable for Sian, Niall, Telmo and the development team.
+
+Use the following structure:
+
+QA Validation – Dedicated Bot Detection Testing (SKIP-2431)
+
+Objective
+
+Explain that additional automated validation was performed to provide explicit evidence of the implemented TripAdvisor bot detection mechanisms.
+
+How the mechanism works
+
+Explain that the application uses:
+
+- User-Agent keyword-based detection at backend level.
+- A Honeypot mechanism at frontend level.
+
+Explain that when a request is identified as a bot by the implemented criteria, TripAdvisor rating and reviews are not displayed in the tested scenarios, while the property page remains functional.
+
+Explain that the normal Playwright automation was not automatically identified as a bot and that the detection tests explicitly simulated bot characteristics.
+
+Validation results
+
+Include the actual results for:
+
+- All 13 configured bot keywords and their case variations.
+- Known crawler scenarios.
+- HTTP 403 rejection.
+- Absence of rating and reviews in the simulated bot browser scenario.
+- Honeypot protection.
+- Normal browser behaviour.
+- Normal Playwright behaviour.
+- Property page functionality.
+
+Automated test results
+
+Provide the actual execution totals, separating the 46 dedicated bot detection scenarios from the additional control scenarios.
+
+Do not automatically report 46/46 PASS based on the previous execution. Use the actual results of this new execution.
+
+Technical limitations
+
+Clearly explain that the implemented mechanism detects specific bot characteristics rather than all forms of automation.
+
+Distinguish between:
+
+- HTTP responses and browser network behaviour directly verified through automation.
+- Absence of external TripAdvisor calls inferred from source code.
+- Backend or provider behaviour not independently verified due to the lack of logs or metrics.
+
+Explain that the daily rate limiter remains an additional protection mechanism against excessive provider requests.
+
+The required business limit is now 1,200 requests per day. Its implementation and boundary validation are outside the scope of this dedicated execution.
+
+Evidence
+
+Reference the dedicated Playwright HTML report, screenshots, network evidence and ZIP attachment.
+
+QA Result
+
+Provide an accurate conclusion based exclusively on the new execution results and the tested scope.
+
+7. Execution restrictions
+
+- Execute only the relevant bot detection, Honeypot and necessary control tests.
+- Do not execute the 1,200-request or 10,000-request volume tests.
+- Do not execute load, stress or quota exhaustion tests.
+- Do not send requests to production.
+- Do not modify application source code.
 - Do not modify the database or Redis.
-- Do not expose credentials or sensitive information.
-- Do not commit, push or deploy.
-- Base your conclusions on the existing implementation and previously collected evidence.
-- Distinguish the version tested on 04/12/2026 from any subsequent code changes.
+- Do not change the feature toggle.
+- Do not weaken existing assertions to obtain passing results.
+- Reuse the current automation architecture.
+- Only make minimal, isolated automation or reporting changes if necessary to capture explicit evidence.
+- Do not commit, push, merge or deploy.
+- Do not change the Jira ticket status.
 
-The entire explanation and the final WhatsApp message must be written in Portuguese.
+8. Final deliverables
+
+After completing the execution, provide:
+
+1. Actual automated test results.
+2. The complete path to the dedicated Playwright "index.html".
+3. The complete path to the ZIP report ready for Jira attachment.
+4. The location of the screenshots and network evidence.
+5. The final professional Jira comment in English.
+6. A short summary in Portuguese explaining the results and any limitations.
+7. The exact PowerShell command used to execute these tests.
+8. A list of any automation or reporting files modified.
+
+If authenticated Jira access and attachment functionality are available, publish the QA comment and attach the complete evidence package exclusively to SKIP-2431, without changing its status or editing previous comments.
+
+If Jira access is unavailable, provide the complete comment and attachment paths so that I can publish them manually.
+
+Proceed autonomously within the authorised staging scope. Report any genuine blockers without inventing evidence.
