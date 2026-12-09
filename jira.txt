@@ -1,7 +1,14 @@
-Hi Luca, just a quick update on SKIP-2433.
+Hi everyone!
 
-I've synced your branch with master, but unfortunately, the deployment of release 2.667.7530-SKIP-2433 to staging has failed. I've tried several times, but it keeps failing.
+During the first round of testing for SKIP-2433, I noticed a couple of minor visual issues that appear to be CSS-related:
 
-Could you please take a look so I can proceed with the first round of testing?
+- A small gap between the header and the sticky search bar, where the underlying page content becomes visible while scrolling.
+- An overlapping issue between the date picker and the navigation dropdown menu when both are open.
 
-Thanks!
+I've compared both scenarios with the master branch in staging and confirmed that these issues do not occur there.
+
+Although they appear to be minor visual issues, I thought it was worth highlighting them, as they could potentially affect other components that use the same layout or styles.
+
+I've attached screenshots and a video for reference.
+
+https://skip-2433.staging.igluski.com/ski-resorts/austria/st-anton
