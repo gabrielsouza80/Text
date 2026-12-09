@@ -1,14 +1,4 @@
-Hi everyone!
+I believe this group was created so we can work together on SKIP-2433, right? I thought it would be easier to share my findings here so we can discuss them together. 😊
 
-During the first round of testing for SKIP-2433, I noticed a couple of minor visual issues that appear to be CSS-related:
 
-- A small gap between the header and the sticky search bar, where the underlying page content becomes visible while scrolling.
-- An overlapping issue between the date picker and the navigation dropdown menu when both are open.
-
-I've compared both scenarios with the master branch in staging and confirmed that these issues do not occur there.
-
-Although they appear to be minor visual issues, I thought it was worth highlighting them, as they could potentially affect other components that use the same layout or styles.
-
-I've attached screenshots and a video for reference.
-
-https://skip-2433.staging.igluski.com/ski-resorts/austria/st-anton
+Hey Luca! As requested, I haven't added my findings to the ticket comments. I've shared them in the group Sian created instead, as I thought it would be easier for us to discuss everything together rather than sending individual messages. 😊
