@@ -1,42 +1,74 @@
-QA Validation – Staging (SKIP-2462)
+SKIP-2431 — Bot Detection and Automation Validation Review
 
-Validation completed:
+Act as a Senior QA Automation Engineer.
 
-- ✅ Ski in/Ski out displayed correctly within the Search Card features section.
-- ✅ Ski in displayed correctly as an individual feature.
-- ✅ No duplicate or conflicting ski access features observed on the tested properties.
-- ✅ Existing features, such as Sauna, remain visible alongside the new feature.
-- ✅ Consistency between the Search Card and Property Details page confirmed for Chalet La Breche.
-- ✅ No ski access labels displayed on the observed properties without these features on their details pages.
+Review the existing SKIP-2431 application source code, automated Playwright tests, network evidence and the QA report:
 
-Test evidence:
+"docs/SKIP-2431-QA-REPORT.md"
 
-Property| Feature displayed| Result
-Chalet Marie| Ski in/Ski out| PASS – Visual
-Chalet La Breche| Ski in/Ski out| PASS
-Boutique Hotel Martha| Ski in| PASS – Visual
-Chalet Elisabetta| None| PASS – Visual
-Residence Elena| None| PASS – Visual
-Résidence Eden – Living Stone| None| PASS – Visual
+My colleague asked me the following questions:
 
-Additional observations:
+- Does TripAdvisor rating and reviews appear when the visitor is identified as a bot?
+- Did the bot detection mechanism detect our Playwright automation?
 
-- Some properties do not display any features on their Search Cards despite having multiple features listed on their Property Details pages. This behaviour was also reproduced in production and is therefore considered pre-existing, rather than a regression introduced by this ticket.
-- During mobile testing at 375 × 667, the entire features and property distance section was not displayed, including the new ski access feature. Further clarification is required regarding the expected mobile behaviour.
+I need to understand exactly how the implemented bot detection mechanism works and what our previous automated tests actually validated.
 
-Pending validation:
+Please investigate and explain:
 
-- Property with Ski out only.
-- Confirmation of consistency between Search Card and Property Details for Ski in and Ski out individually.
-- Confirmation of the expected behaviour on mobile and comparison with production.
+1. Bot detection implementation
 
-QA Status: Testing in progress.
+- How does the application identify a bot?
+- Which detection mechanisms are implemented?
+- What is the role of the User-Agent?
+- What is the role of the Honeypot?
+- Is detection performed on the frontend, backend or both?
+- What happens when a visitor is identified as a bot?
+- Are the rating and reviews hidden, or are only the requests blocked?
+- What HTTP response is returned when a bot request is rejected?
+- Does the rejection occur before any external TripAdvisor API call?
 
+2. Playwright automation
 
-Olá Márcio, estou a testar o 2462 e já consegui validar o Ski in/Ski out e o Ski in nos Search Cards, sem duplicação das características.
+- Was our normal Playwright automation automatically identified as a bot?
+- Did our tests explicitly simulate bot User-Agents?
+- What was the difference between the normal browser tests and the simulated bot tests?
+- Did the TripAdvisor rating and reviews appear during normal automated browser execution?
+- Did the rating and reviews appear during the simulated bot scenarios?
+- Did we verify both the UI behaviour and the API responses?
 
-Falta-me encontrar uma propriedade com apenas Ski out. Consegues indicar-me alguma para completar a validação?
+3. Existing test evidence
 
-Também reparei que em mobile toda a secção das features e das distâncias da propriedade não é apresentada, incluindo esta nova funcionalidade. É o comportamento esperado ou deveria aparecer também em mobile?
+Review the previous execution results and identify:
 
-Outra observação que encontrei foi que algumas propriedades não apresentam nenhuma feature nos Search Cards, apesar de terem várias na página de detalhes. Entretanto, confirmei que isto também acontece em produção, pelo que não parece ser uma regressão desta branch.
+- The exact automated test cases covering bot detection.
+- The number of bot detection tests executed and their results.
+- The relevant screenshots and network evidence.
+- The actual HTTP responses observed.
+- Whether zero outbound TripAdvisor requests were directly verified or only inferred from source code.
+- Whether the tests demonstrated detection of automation itself or detection of explicitly simulated bot characteristics.
+
+Distinguish bot detection tests from the other request validation tests. Do not describe all 48 passed API scenarios as bot detection tests if they cover different mechanisms.
+
+4. Final explanation
+
+Provide:
+
+- A clear technical explanation of how bot detection works.
+- What was successfully validated through automation.
+- What was not independently validated.
+- Relevant source code file names, methods and line references.
+- Relevant automated test names and results.
+- A short, natural message in Portuguese that I can send directly to Telmo on WhatsApp, answering his two questions.
+
+Restrictions
+
+- Do not modify any files.
+- Do not create additional tests.
+- Do not execute additional requests against staging or production.
+- Do not modify the database or Redis.
+- Do not expose credentials or sensitive information.
+- Do not commit, push or deploy.
+- Base your conclusions on the existing implementation and previously collected evidence.
+- Distinguish the version tested on 04/12/2026 from any subsequent code changes.
+
+The entire explanation and the final WhatsApp message must be written in Portuguese.
