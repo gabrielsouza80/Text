@@ -1,16 +1,11 @@
-Olá Gustavo, bom dia! Relativamente ao SKIP-2461, consegues indicar-me como devemos validar este ticket?
-
-Pelo que percebi, será necessário executar o script SQL anexado ao ticket na base de dados de staging antes de realizar a validação. É isso mesmo ou o script já foi executado?
-
-
-
-
-Olá Márcio, bom dia!
-
-Consegues ajudar-me com o SKIP-2461, uma vez que o Gustavo só regressa na próxima semana?
-
-Pelo que analisei, acredito que seja necessário executar o script SQL anexado ao ticket na base de dados de staging para que eu consiga validar a importação.
-
-Fiz algumas consultas à base de dados e verifiquei que várias propriedades presentes no script ainda apresentam NULL no campo LiftDistanceMinutes.
-
-Consegues ajudar-me a perceber como devemos proceder com a validação deste ticket?
+SELECT
+    PropertyId,
+    LiftDistance,
+    LiftDistanceMinutes
+FROM Ski.dbo.Property
+WHERE PropertyId IN (
+    39630, 39631, 39635, 39639,
+    39647, 39648, 39649, 39650,
+    39664, 39665, 39667
+)
+ORDER BY PropertyId;
