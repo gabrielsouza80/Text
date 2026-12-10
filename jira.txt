@@ -1,5 +1,10 @@
-Hi Sian! 😊
-
-Luca asked me not to add the issues I find directly to the ticket during this first round of testing, so we can discuss them together before making any decisions.
-
-To make communication easier, I've started sharing my findings in the group you created. Is that OK with you?
+SELECT
+    PropertyId,
+    LiftDistanceMinutes
+FROM Ski.dbo.Property
+WHERE PropertyId IN (
+    27, 65, 66, 96, 149,
+    155, 204, 261, 276, 277,
+    44934, 44935, 44936, 44986
+)
+ORDER BY PropertyId;
