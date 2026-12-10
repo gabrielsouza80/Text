@@ -4,8 +4,17 @@ SELECT
     LiftDistanceMinutes
 FROM Ski.dbo.Property
 WHERE PropertyId IN (
-    39630, 39631, 39635, 39639,
-    39647, 39648, 39649, 39650,
-    39664, 39665, 39667
+    36201,
+    36255,
+    36347,
+    36395,
+    36472,
+    1973,
+    32382,
+    39596,
+    41807,
+    41933,
+    41970,
+    41971
 )
-ORDER BY PropertyId;
+ORDER BY LiftDistance, PropertyId;
