@@ -1,25 +1,7 @@
-QA Validation – SKIP-2461
+Bom dia, Gustavo!
 
-Environment: Staging database
-Test date: 10/12/2026
+Relativamente ao SKIP-2460, consegues indicar-me como devo validar este ticket?
 
-Following the execution of the SQL import script, database validation was performed using representative samples from the provided dataset.
+Estive a testar o novo Online Booking e consegui identificar o evento "begin_checkout" através do Simple Data Layer Viewer, mas não tenho a certeza se é desta forma que devo validar os novos passos do funil no AB Smartly.
 
-Validation performed:
-
-- Verified the imported lift distances in minutes for 14 selected properties, including records from different sections of the SQL script.
-- Verified 11 highlighted properties with a lift distance of 0 metres.
-- Verified 5 highlighted properties with a lift distance of 100 metres.
-- Verified 7 highlighted properties with a lift distance of 2,000 metres.
-- Compared the database values against the expected values in the provided dataset and SQL script.
-
-Results:
-
-- Imported properties: 14/14 passed.
-- Highlighted properties: 23/23 matched the expected values.
-- Total: 37/37 sampled records passed.
-- No discrepancies were identified within the validated sample.
-
-Testing was performed directly against the staging database, as this ticket concerns a database import and no application branch was provided for frontend validation.
-
-QA Result: PASS — based on the database sampling performed.
+Consegues indicar-me onde devo verificar os eventos e quais são os nomes esperados para cada etapa?
