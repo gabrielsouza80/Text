@@ -1,7 +1,52 @@
-Bom dia, Gustavo!
+**QA Validation — PASSED ✅**
 
-Relativamente ao SKIP-2460, consegues indicar-me como devo validar este ticket?
+Tested in the Staging environment on 11/12/2026.
 
-Estive a testar o novo Online Booking e consegui identificar o evento "begin_checkout" através do Simple Data Layer Viewer, mas não tenho a certeza se é desta forma que devo validar os novos passos do funil no AB Smartly.
+Successfully completed the full New Online Booking flow and verified that all four funnel steps were correctly logged in AB Smartly.
 
-Consegues indicar-me onde devo verificar os eventos e quais são os nomes esperados para cada etapa?
+**Test booking:**
+- Booking Reference: 1523025
+- Holiday ID: 212273388
+
+**AB Smartly validation:**
+
+Goal name: `ski_ob_funnel_page_view`
+Goal ID: `62`
+
+| Acceptance Criteria | Funnel Step | Result |
+|---|---|---|
+| Options | Ski OB Options Page | PASS ✅ |
+| Passenger Details | Ski OB Guest Details Page | PASS ✅ |
+| Payment | Ski OB Payment Page | PASS ✅ |
+| Confirmation | Ski OB Confirmation Page | PASS ✅ |
+
+All four events were recorded in the expected chronological order and shared the same `unit_uid` and `visitor_id`.
+
+Additionally, verified that:
+- The Ski Website Search Page uses `ski_funnel_page_view` (Goal ID: 55).
+- The New Online Booking steps use `ski_ob_funnel_page_view` (Goal ID: 62).
+- The `online_booking` event (Goal ID: 3) was also successfully recorded upon reaching the confirmation page.
+
+All four explicit acceptance criteria have been met for the tested New Online Booking flow.
+
+**QA Status: Passed — Ready for Deploy.**
+
+
+Gustavo, relativamente ao SKIP-2460, concluí o booking em Staging e consegui validar os quatro passos diretamente no AB Smartly.
+
+Todos foram registados com o goal `ski_ob_funnel_page_view` (Goal ID: 62):
+
+- Ski OB Options Page ✅
+- Ski OB Guest Details Page ✅
+- Ski OB Payment Page ✅
+- Ski OB Confirmation Page ✅
+
+Também confirmei que a Search Page continua a utilizar o `ski_funnel_page_view` (Goal ID: 55) e que o evento `online_booking` foi registado na confirmação.
+
+Só fiquei com uma dúvida: o `sessionId` é diferente entre as etapas, apesar de o `unit_uid` e o `visitor_id` se manterem iguais.
+
+Por exemplo, Options, Guest Details, Payment e Confirmation apresentam sessionIds diferentes.
+
+É o comportamento esperado? Isso não interfere na análise do funil no AB Smartly?
+
+Relativamente aos critérios de aceitação do ticket, estão todos validados.
