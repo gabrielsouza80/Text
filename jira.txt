@@ -1,23 +1,16 @@
-Gustavo, consegui validar os quatro passos do New Online Booking no AB Smartly.
+Perfeito, Gustavo! Obrigado pelo esclarecimento.
 
-Todos estão a utilizar o goal ID 62 (`ski_ob_funnel_page_view`), com os respetivos funnel steps corretos, enquanto a Search Page continua a utilizar o goal ID 55 (`ski_funnel_page_view`).
+Vou passar o SKIP-2460 para Ready for Deploy, uma vez que todos os Acceptance Criteria foram validados com sucesso.
 
-Só fiquei com uma dúvida relativamente ao sessionId. Reparei que, durante o mesmo booking, este muda entre as etapas:
-
-- Options: 0ddb2a86...
-- Guest Details: 705a69ce...
-- Payment: 668e7bf2...
-- Confirmation: db8b1982...
-
-No entanto, o unit_uid e o visitor_id mantêm-se iguais durante todo o fluxo.
-
-É o comportamento esperado? A alteração do sessionId não interfere na análise do funil?
-
-Os quatro Acceptance Criteria foram validados com sucesso.
+Vou deixar também a observação sobre o sessionId documentada, caso seja necessário investigar posteriormente.
 
 
 **Additional observation:**
 
-The `sessionId` differs between funnel steps, while the `unit_uid` and `visitor_id` remain consistent throughout the booking flow.
+The `sessionId` changes between the New Online Booking funnel steps, while the `unit_uid` and `visitor_id` remain consistent.
 
-This observation requires developer clarification to confirm whether it is expected behaviour and whether it affects funnel tracking.
+Discussed with the developer, who confirmed that this behaviour is outside the scope of this ticket and may require further investigation.
+
+The developer also confirmed that the `online_booking` event (Goal ID: 3) is expected.
+
+**QA Status: Passed — Ready for Deploy.**
