@@ -1,60 +1,41 @@
-AB Smartly > Session ID changes between New Online Booking funnel steps
+Search Results > Mobile Refine Filters > Last filter section inaccessible when another section is expanded
 
+Environment: Production – Mobile – Google Chrome (Android)
 
-Description
+Issue:
 
-During the QA validation of SKIP-2460, it was observed that the "sessionId" changes between the different New Online Booking funnel steps in AB Smartly, even though the "unit_uid" and "visitor_id" remain consistent throughout the booking flow.
+When expanding the "Refine Holiday Details" section within the mobile refine filters panel, the last section, "Refine Property Details", becomes inaccessible, even when scrolling to the bottom of the panel.
 
-Environment
+Collapsing the expanded section makes all four sections accessible again.
 
-- Environment: Staging
-- Application: Ski
-- Platform: AB Smartly
-- Test date: 11 December 2026
-- Booking Reference: 1523025
-- Holiday ID: 212273388
+Steps to reproduce:
 
-Steps to Reproduce
+1. Open the Iglu Ski website on a mobile device.
+2. Perform a holiday search.
+3. Open the Refine Filters panel.
+4. Verify that all four filter sections are visible.
+5. Expand "Refine Holiday Details".
+6. Scroll to the bottom of the panel.
 
-1. Access the Ski website in Staging.
-2. Select a holiday and proceed to the New Online Booking.
-3. Complete the Options step.
-4. Complete the Passenger Details step.
-5. Complete the Payment step.
-6. Reach the Confirmation page.
-7. Access AB Smartly > Events > Explore.
-8. Locate the "ski_ob_funnel_page_view" events (Goal ID: 62) for the test visitor.
-9. Open the Event Details for each funnel step.
-10. Compare the "sessionId" values across the four steps.
+Actual result:
 
-Actual Result
+The "Refine Property Details" section is inaccessible, even when the scrollbar reaches its lowest position.
 
-The "sessionId" changes between each funnel step during the same booking flow, while the "unit_uid" and "visitor_id" remain unchanged.
+Expected result:
 
-Funnel Step| Timestamp (GMT)| Session ID (partial)
-Ski OB Options Page| 11:52:51.122| 0ddb2a86...
-Ski OB Guest Details Page| 11:53:11.631| 705a69ce...
-Ski OB Payment Page| 11:54:04.568| 668e7bf2...
-Ski OB Confirmation Page| 11:55:32.351| db8b1982...
+All filter sections should remain accessible through scrolling, regardless of which sections are expanded or collapsed.
 
-Expected Result
+Potential impact:
 
-The "sessionId" should remain consistent throughout the same booking session, unless a session change is intentionally required.
+- Customers may be unaware that additional filters are available.
+- Customers cannot access all filter sections without collapsing an expanded section.
+- Reduced usability and potentially increased customer frustration.
 
-Potential Impact
+Acceptance Criteria:
 
-This behaviour may affect session-based tracking, funnel analysis and the correlation of booking events in AB Smartly.
+- All four filter sections remain accessible regardless of their expanded or collapsed state.
+- Users can scroll through the entire filter panel.
+- The fixed footer containing "Apply" and "Clear all changes" does not obstruct access to any filter section.
+- Existing mobile refine filter functionality remains unaffected.
 
-The actual impact on analytics and reporting requires further investigation.
-
-Additional Information
-
-- The booking was successfully completed.
-- All four funnel steps were successfully recorded in AB Smartly.
-- The "unit_uid" and "visitor_id" remained consistent throughout the booking flow.
-- The behaviour was observed during one complete booking execution.
-- The expected session management behaviour requires confirmation.
-
-Evidence
-
-See the attached screenshots of the AB Smartly Event Details for each funnel step.
+Evidence: Screenshots attached.
