@@ -1,41 +1,27 @@
-Search Results > Mobile Refine Filters > Last filter section inaccessible when another section is expanded
+QA Validation Update — 14/12/2026
 
-Environment: Production – Mobile – Google Chrome (Android)
+Testing performed on the SKIP-2467 Staging branch and compared against Main Staging.
 
-Issue:
+AC01 — Price pp filter should work as expected — PASS ✅
 
-When expanding the "Refine Holiday Details" section within the mobile refine filters panel, the last section, "Refine Property Details", becomes inaccessible, even when scrolling to the bottom of the panel.
+- Verified the correct default price range (£1pp – £3,000+pp).
+- Successfully adjusted both minimum and maximum price values.
+- Verified that the selected price range (£750pp – £2,400pp) was correctly reflected in the URL ("price=750to2400").
+- Verified sampled search results on the first and last pages, confirming that the displayed prices were within the selected range.
 
-Collapsing the expanded section makes all four sections accessible again.
+AC02 — Luxury Holidays filter should be shown — PASS ✅
 
-Steps to reproduce:
+- Verified that the Luxury Holidays filter is displayed under the Good For section.
+- Compared its behaviour against Main Staging.
+- The filter is displayed in a disabled state in both environments for the tested search criteria.
+- No differences were observed between the environments. Functional selection was not tested due to the disabled state.
 
-1. Open the Iglu Ski website on a mobile device.
-2. Perform a holiday search.
-3. Open the Refine Filters panel.
-4. Verify that all four filter sections are visible.
-5. Expand "Refine Holiday Details".
-6. Scroll to the bottom of the panel.
+Additional regression testing
 
-Actual result:
+The Playwright regression suite was also executed. Some automated tests failed, and further investigation is ongoing to determine whether these failures are related to the branch, environment instability, outdated test data or automation maintenance.
 
-The "Refine Property Details" section is inaccessible, even when the scrollbar reaches its lowest position.
+No defects directly related to the acceptance criteria have been identified in the manual scenarios executed so far.
 
-Expected result:
+QA Status: In Test
 
-All filter sections should remain accessible through scrolling, regardless of which sections are expanded or collapsed.
-
-Potential impact:
-
-- Customers may be unaware that additional filters are available.
-- Customers cannot access all filter sections without collapsing an expanded section.
-- Reduced usability and potentially increased customer frustration.
-
-Acceptance Criteria:
-
-- All four filter sections remain accessible regardless of their expanded or collapsed state.
-- Users can scroll through the entire filter panel.
-- The fixed footer containing "Apply" and "Clear all changes" does not obstruct access to any filter section.
-- Existing mobile refine filter functionality remains unaffected.
-
-Evidence: Screenshots attached.
+Both acceptance criteria passed within the manually tested scope. The ticket will remain In Test while additional validation and regression analysis are being performed before final QA approval.
