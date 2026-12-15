@@ -1,27 +1,32 @@
-QA Validation Update — 14/12/2026
+Pessoal, relativamente ao SKIP-2487, consegui concluir manualmente um booking completo no novo OB sem identificar problemas. Já coloquei a evidência no ticket.
 
-Testing performed on the SKIP-2467 Staging branch and compared against Main Staging.
+A full regression da automação está atualmente em execução. Corrigi também a maioria dos testes automatizados que necessitavam de atualização e manutenção.
 
-AC01 — Price pp filter should work as expected — PASS ✅
+Assim que a execução terminar, vou analisar os resultados e verificar se existe alguma regressão.
 
-- Verified the correct default price range (£1pp – £3,000+pp).
-- Successfully adjusted both minimum and maximum price values.
-- Verified that the selected price range (£750pp – £2,400pp) was correctly reflected in the URL ("price=750to2400").
-- Verified sampled search results on the first and last pages, confirming that the displayed prices were within the selected range.
+Relativamente ao SKIP-2467, ainda preciso de realizar algumas validações adicionais e confirmar se a Product API já está a funcionar corretamente em Staging, tendo em conta os problemas identificados esta manhã.
 
-AC02 — Luxury Holidays filter should be shown — PASS ✅
 
-- Verified that the Luxury Holidays filter is displayed under the Good For section.
-- Compared its behaviour against Main Staging.
-- The filter is displayed in a disabled state in both environments for the tested search criteria.
-- No differences were observed between the environments. Functional selection was not tested due to the disabled state.
+QA Validation Update — 15/12/2026
 
-Additional regression testing
+Successfully completed a manual New Online Booking flow, reaching the Confirmation Page without any issues observed during the tested scenario.
 
-The Playwright regression suite was also executed. Some automated tests failed, and further investigation is ongoing to determine whether these failures are related to the branch, environment instability, outdated test data or automation maintenance.
+Evidence is attached above.
 
-No defects directly related to the acceptance criteria have been identified in the manual scenarios executed so far.
+The full Playwright regression suite has also been started following the recent automation maintenance and test data updates.
 
-QA Status: In Test
+The automated tests are currently running. Once completed, the results will be reviewed to identify any potential regressions or unexpected behaviour.
 
-Both acceptance criteria passed within the manually tested scope. The ticket will remain In Test while additional validation and regression analysis are being performed before final QA approval.
+Manual booking validation: PASS ✅
+
+Full automated regression: In Progress
+
+QA Status: In Test — pending completion and analysis of the automated regression results.
+
+
+
+The full automated regression suite is currently running following the recent automation maintenance and test data updates.
+
+Once the execution is complete, I will review the results and investigate any potential regressions before providing final QA approval.
+
+SKIP-2487 remains In Test.
