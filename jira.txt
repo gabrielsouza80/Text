@@ -1,21 +1,7 @@
-QA Validation — 16/12/2026
+Gustavo, terminei os testes do SKIP-2489. Os 8 cenários de segurança passaram e a regressão apresentou 35 passed, 1 failed (bug conhecido) e 1 skipped (Bury).
 
-Security and functional regression — PASS within the tested scope ✅
+Deixei o relatório no ticket.
 
-All 8 automated security scenarios passed in Staging.
+Só fiquei com uma dúvida: ao abrir o formulário de criação de regras, aparece um erro na consola relacionado com a CSP, possivelmente associado à atualização do Zod 4. O formulário continua a funcionar normalmente.
 
-The full Bluebird regression suite was executed with the following results:
-
-- Passed: 35
-- Failed: 1 — BAB21, a known issue unrelated to this ticket.
-- Skipped: 1 — BBE02, Bury not yet implemented.
-
-Additional observation — @Gustavo Evangelista
-
-A CSP-related console error was observed when opening the rule creation form, potentially associated with the Zod 4 upgrade. The form continued to work as expected during testing.
-
-Could you please confirm whether this behaviour is expected or requires further investigation?
-
-Testing limitation: The HTTP 403 scenario for an authenticated user without the Bluebird role was not directly validated due to the unavailability of a suitable test account.
-
-The automated test report (index.html) is attached as evidence.
+Consegues confirmar se esse comportamento é esperado ou se precisa de alguma correção?
