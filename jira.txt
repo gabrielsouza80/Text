@@ -1,22 +1,21 @@
 QA Validation — 16/12/2026
 
-Functional regression — PASS ✅
+Security and functional regression — PASS within the tested scope ✅
 
-The manual New Online Booking flow was successfully validated through to the Confirmation Page.
+All 8 automated security scenarios passed in Staging.
 
-The full Playwright regression suite was executed with the following results:
+The full Bluebird regression suite was executed with the following results:
 
-- Passed: 423
-- Failed: 13
-- Flaky: 21
-- Skipped: 19
+- Passed: 35
+- Failed: 1 — BAB21, a known issue unrelated to this ticket.
+- Skipped: 1 — BBE02, Bury not yet implemented.
 
-The reported failures are related to known issues and are not associated with the changes introduced by SKIP-2487.
+Additional observation — @Gustavo Evangelista
 
-No new functional regressions related to this ticket were identified.
+A CSP-related console error was observed when opening the rule creation form, potentially associated with the Zod 4 upgrade. The form continued to work as expected during testing.
 
-The automated regression report is attached as evidence.
+Could you please confirm whether this behaviour is expected or requires further investigation?
 
-Note: Snyk vulnerability remediation could not be independently verified by QA due to access restrictions.
+Testing limitation: The HTTP 403 scenario for an authenticated user without the Bluebird role was not directly validated due to the unavailability of a suitable test account.
 
-Security validation: Snyk vulnerability remediation could not be independently verified due to insufficient organisation access permissions. Functional regression testing was completed, and no new regressions related to SKIP-2487 were identified. Security verification remains pending with the relevant team.
+The automated test report (index.html) is attached as evidence.
