@@ -1,32 +1,22 @@
-Pessoal, relativamente ao SKIP-2487, consegui concluir manualmente um booking completo no novo OB sem identificar problemas. Já coloquei a evidência no ticket.
+QA Validation — 16/12/2026
 
-A full regression da automação está atualmente em execução. Corrigi também a maioria dos testes automatizados que necessitavam de atualização e manutenção.
+Functional regression — PASS ✅
 
-Assim que a execução terminar, vou analisar os resultados e verificar se existe alguma regressão.
+The manual New Online Booking flow was successfully validated through to the Confirmation Page.
 
-Relativamente ao SKIP-2467, ainda preciso de realizar algumas validações adicionais e confirmar se a Product API já está a funcionar corretamente em Staging, tendo em conta os problemas identificados esta manhã.
+The full Playwright regression suite was executed with the following results:
 
+- Passed: 423
+- Failed: 13
+- Flaky: 21
+- Skipped: 19
 
-QA Validation Update — 15/12/2026
+The reported failures are related to known issues and are not associated with the changes introduced by SKIP-2487.
 
-Successfully completed a manual New Online Booking flow, reaching the Confirmation Page without any issues observed during the tested scenario.
+No new functional regressions related to this ticket were identified.
 
-Evidence is attached above.
+The automated regression report is attached as evidence.
 
-The full Playwright regression suite has also been started following the recent automation maintenance and test data updates.
+Note: Snyk vulnerability remediation could not be independently verified by QA due to access restrictions.
 
-The automated tests are currently running. Once completed, the results will be reviewed to identify any potential regressions or unexpected behaviour.
-
-Manual booking validation: PASS ✅
-
-Full automated regression: In Progress
-
-QA Status: In Test — pending completion and analysis of the automated regression results.
-
-
-
-The full automated regression suite is currently running following the recent automation maintenance and test data updates.
-
-Once the execution is complete, I will review the results and investigate any potential regressions before providing final QA approval.
-
-SKIP-2487 remains In Test.
+Security validation: Snyk vulnerability remediation could not be independently verified due to insufficient organisation access permissions. Functional regression testing was completed, and no new regressions related to SKIP-2487 were identified. Security verification remains pending with the relevant team.
