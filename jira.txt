@@ -1,15 +1,18 @@
-QA Validation Update — 17/12/2026
+QA Validation — 17/12/2026
+Swagger removal — PASS ✅
+Validation was performed in Staging by comparing the previous deployment against the updated deployment.
 
-Both acceptance criteria previously passed within the manually tested scope.
+Confirmed that Swagger UI, documentation and associated static resources are no longer accessible in the updated deployment.
+Verified that all 12 tested Swagger/OpenAPI paths return HTTP 404.
+Confirmed that the /ping endpoint continues to return HTTP 200.
+Verified that the automated tests correctly distinguish between the previous and updated deployments.
 
-However, final validation is currently blocked due to:
+Automated regression results:
 
-- Repeated deployment failures to Staging.
-- HTTP 504 Gateway Timeout when accessing the SKIP-2467 branch.
-- Previously reported HTTP 500 errors and Product API availability issues in Staging.
+Passed: 120
+Failed: 8
 
-No defects directly related to the acceptance criteria were identified during previous successful validations.
-
-QA Status: In Test — Final validation temporarily blocked.
-
-Testing will resume once the environment is stable and Product API availability is confirmed.
+All eight failures correspond to known issues and are unrelated to the changes introduced by this ticket.
+No new regressions were identified within the tested scope.
+QA Result: PASS in Staging.
+Production was not tested due to the current deployment restrictions.
