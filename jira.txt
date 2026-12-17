@@ -1,7 +1,15 @@
-Gustavo, terminei os testes do SKIP-2489. Os 8 cenários de segurança passaram e a regressão apresentou 35 passed, 1 failed (bug conhecido) e 1 skipped (Bury).
+QA Validation Update — 17/12/2026
 
-Deixei o relatório no ticket.
+Both acceptance criteria previously passed within the manually tested scope.
 
-Só fiquei com uma dúvida: ao abrir o formulário de criação de regras, aparece um erro na consola relacionado com a CSP, possivelmente associado à atualização do Zod 4. O formulário continua a funcionar normalmente.
+However, final validation is currently blocked due to:
 
-Consegues confirmar se esse comportamento é esperado ou se precisa de alguma correção?
+- Repeated deployment failures to Staging.
+- HTTP 504 Gateway Timeout when accessing the SKIP-2467 branch.
+- Previously reported HTTP 500 errors and Product API availability issues in Staging.
+
+No defects directly related to the acceptance criteria were identified during previous successful validations.
+
+QA Status: In Test — Final validation temporarily blocked.
+
+Testing will resume once the environment is stable and Product API availability is confirmed.
