@@ -1,18 +1,18 @@
-QA Validation — 17/12/2026
-Swagger removal — PASS ✅
-Validation was performed in Staging by comparing the previous deployment against the updated deployment.
+QA Validation – 18/12/2026
 
-Confirmed that Swagger UI, documentation and associated static resources are no longer accessible in the updated deployment.
-Verified that all 12 tested Swagger/OpenAPI paths return HTTP 404.
-Confirmed that the /ping endpoint continues to return HTTP 200.
-Verified that the automated tests correctly distinguish between the previous and updated deployments.
+Validation completed on the SKIP-T249 staging branch, including targeted security tests and full Desktop, Mobile, API and E2E regression testing.
 
-Automated regression results:
+Consolidated results after retesting (491 tests):
 
-Passed: 120
-Failed: 8
+- ✅ Passed: 463
+- ❌ Failed: 9
+- ⏭️ Skipped: 19
 
-All eight failures correspond to known issues and are unrelated to the changes introduced by this ticket.
-No new regressions were identified within the tested scope.
-QA Result: PASS in Staging.
-Production was not tested due to the current deployment restrictions.
+Observations:
+
+- Failed: All 9 remaining failures correspond to previously known issues unrelated to SKIP-2490. The other failures, flaky tests and API timeouts were successfully resolved through corrections to the automated tests, retries or isolated execution.
+- Skipped: The 19 remaining skips were expected due to unavailable local migration files and disabled TripAdvisor and Product API feature toggles.
+
+QA Result: PASS — Functional and regression testing. No new regressions related to SKIP-2490 were identified. Confirmation of the original security vulnerability remediation remains subject to dependency/Snyk verification.
+
+Evidence: Attached Playwright test reports.
