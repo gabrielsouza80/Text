@@ -1,18 +1,81 @@
-QA Validation – 18/12/2026
+Pessoal, deixo uma breve atualização dos tickets em teste:
 
-Validation completed on the SKIP-T249 staging branch, including targeted security tests and full Desktop, Mobile, API and E2E regression testing.
+SKIP-2504: terminei a análise das cinco falhas da regressão. Uma corresponde a um bug já conhecido e as outras quatro estão relacionadas com testes automatizados que dependem de regras existentes no Bluebird, estando atualmente a lista vazia. Os dois testes específicos do ticket passaram. Vou ajustar a lógica dos testes e, como o Staging ficou indisponível às 19h e só volta na segunda-feira, voltarei a executar a regressão para confirmar os resultados. Até ao momento, não identifiquei nenhuma regressão relacionada com o ticket.
 
-Consolidated results after retesting (491 tests):
+SKIP-2490: os testes específicos e os E2E passaram. Falta confirmar o carregamento das imagens dos holidays. O deploy do CDN falhou, pelo que voltarei a tentar na segunda-feira.
 
-- ✅ Passed: 463
-- ❌ Failed: 9
-- ⏭️ Skipped: 19
+SKIP-2491: falta concluir a evidência final dos testes de segurança e esclarecer alguns cenários de validação.
 
-Observations:
+SKIP-2467: temporariamente adiado devido à prioridade dos tickets de vulnerabilidades. Retomarei a validação após concluir os tickets prioritários.
 
-- Failed: All 9 remaining failures correspond to previously known issues unrelated to SKIP-2490. The other failures, flaky tests and API timeouts were successfully resolved through corrections to the automated tests, retries or isolated execution.
-- Skipped: The 19 remaining skips were expected due to unavailable local migration files and disabled TripAdvisor and Product API feature toggles.
+Na segunda-feira, darei prioridade à conclusão do SKIP-2504.
 
-QA Result: PASS — Functional and regression testing. No new regressions related to SKIP-2490 were identified. Confirmation of the original security vulnerability remediation remains subject to dependency/Snyk verification.
+Bom fim de semana a todos!
 
-Evidence: Attached Playwright test reports.
+
+
+2490
+QA Validation Update – 18/12/2026
+
+- All 12 ticket-specific tests and E2E booking tests for Versions A and B passed.
+- Full regression results after retesting: 463 passed, 9 known failures unrelated to this ticket and 19 expected skips.
+
+However, holiday images are not loading correctly, and the CDN Origin deployment to Staging failed.
+
+I will retry the CDN deployment on Monday and verify the image loading before completing the final QA validation.
+
+Status: Pending final validation.
+
+
+
+2491
+QA Validation Update – 18/12/2026
+
+The targeted security tests covered download path traversal, image redirects, same-host redirects and the X-Content-Type-Options header.
+
+Three tests passed, while the remaining test was affected by Staging instability. The expected security header was observed.
+
+I will rerun the tests on Monday, generate the final evidence and clarify the remaining security validation scenarios with the development team.
+
+Status: Pending final validation.
+
+
+
+2467
+QA Validation Update – 18/12/2026
+
+Further validation has been temporarily postponed due to the prioritisation of security vulnerability tickets.
+
+An HTTP 500 error was previously observed while the Product API feature toggle was enabled. Further investigation with the development team is required to confirm the root cause.
+
+Testing will resume once the high-priority security tickets have been completed.
+
+
+
+
+
+2504
+QA Validation Update – 18/12/2026
+
+Both ticket-specific tests passed successfully.
+
+Full regression results:
+
+- 30 passed.
+- 5 failed.
+
+Failure analysis:
+
+- BAB21: Previously known application bug where the Holiday IDs field accepts non-numeric values.
+- BAB02, BAB03, BAB07 and NX01: Automated tests depend on existing rules, but the rules list in Staging is currently empty. These tests need to create their own test data before execution.
+
+No failures attributable to SKIP-2504 have been identified so far.
+
+As Staging became unavailable at 19:00, the affected tests will be adjusted and the regression will be repeated on Monday to confirm the final results.
+
+Status: Pending final regression validation.
+
+
+
+
+A pendencia nem é mais isso E2E de confirmação das versões A e B do 2490, eu ja executei os testes e2e e passou, agora a pedencia é por que o site nao carregou as imagens dos holidays, giovani falou que eu tinha q fazer deploy do cdn e o deploy falhou, vou executar novamente o deploy na segunda para ver se funciona e pega as imagens se pegar o ticket esta realmente validado, 2367 na verdade eu deixei parado por que apareceram oa tickets de alta prioridade que é de vulnerabilidade, somenre quando terminar todos de alta prioridade ai volto para ele, mas realmente o product api estava dando erro 500 tenho que analisar se é mesmo um probleka que tenho que analisar com o dev
