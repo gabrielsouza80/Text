@@ -1,81 +1,57 @@
-Pessoal, deixo uma breve atualização dos tickets em teste:
+QA Validation – SKIP-2499 | 21/12/2026
 
-SKIP-2504: terminei a análise das cinco falhas da regressão. Uma corresponde a um bug já conhecido e as outras quatro estão relacionadas com testes automatizados que dependem de regras existentes no Bluebird, estando atualmente a lista vazia. Os dois testes específicos do ticket passaram. Vou ajustar a lógica dos testes e, como o Staging ficou indisponível às 19h e só volta na segunda-feira, voltarei a executar a regressão para confirmar os resultados. Até ao momento, não identifiquei nenhuma regressão relacionada com o ticket.
+Environment: Admin Staging
 
-SKIP-2490: os testes específicos e os E2E passaram. Falta confirmar o carregamento das imagens dos holidays. O deploy do CDN falhou, pelo que voltarei a tentar na segunda-feira.
+Manual regression testing was performed on the main Admin workflows: Offers, CMS and Importer Logs.
 
-SKIP-2491: falta concluir a evidência final dos testes de segurança e esclarecer alguns cenários de validação.
+1. Offers
 
-SKIP-2467: temporariamente adiado devido à prioridade dos tickets de vulnerabilidades. Retomarei a validação após concluir os tickets prioritários.
+- Single Offers: The list initially loaded successfully. Clicking “Create New Single Offer” returned HTTP 504. Subsequent attempts to access the list also returned HTTP 504.
+- Offer Groups: The list returned HTTP 504 initially but loaded successfully after refreshing. Editing an existing Offer Group and opening the creation form worked correctly.
+- Automatic Offers: The existing offers were displayed successfully. Clicking “Edit” returned HTTP 504, while opening “Create New Automatic Offer” worked correctly.
 
-Na segunda-feira, darei prioridade à conclusão do SKIP-2504.
+2. CMS — PASSED
 
-Bom fim de semana a todos!
+- Accessed CMS → Page Search.
+- Expanded the Redirect pages category.
+- Opened "/accommodation-unavailable".
+- Page properties, categories, existing content and HTML editor loaded successfully.
 
+3. Importer Logs — FAILED
 
+- Accessed Availability → Importer Logs.
+- The page failed to load, returning "System.IO.IOException".
+- Error: “The specified network name is no longer available.”
 
-2490
-QA Validation Update – 18/12/2026
+4. Offer Group creation — FAILED
 
-- All 12 ticket-specific tests and E2E booking tests for Versions A and B passed.
-- Full regression results after retesting: 463 passed, 9 known failures unrelated to this ticket and 19 expected skips.
+Steps to reproduce:
 
-However, holiday images are not loading correctly, and the CDN Origin deployment to Staging failed.
+1. Access Offers → Offer Groups.
+2. Click Create New.
+3. Populate Group Description, Group Headline Message and Group Page Title.
+4. Leave Automatic Offer IDs empty, without selecting categories or enabling Add to Ski-Deals.
+5. Click Save.
 
-I will retry the CDN deployment on Monday and verify the image loading before completing the final QA validation.
+Actual result: The "SaveOfferGroup" request returns HTTP 500 with "System.FormatException" — “Input string was not in a correct format.”
 
-Status: Pending final validation.
+Expected result: If Automatic Offer IDs is mandatory, an appropriate validation message should be displayed instead of an unhandled server error.
 
+Additionally, internal exception details and stack traces were exposed in the Offer Group save response and on the Importer Logs error page.
 
+QA Conclusion
 
-2491
-QA Validation Update – 18/12/2026
+Validation is not approved at this stage. The reported HTTP 504 errors, Offer Group creation failure and Importer Logs exception require further investigation.
 
-The targeted security tests covered download path traversal, image redirects, same-host redirects and the X-Content-Type-Options header.
+It has not yet been confirmed whether these issues are related to SKIP-2499, existing defects or staging infrastructure.
 
-Three tests passed, while the remaining test was affected by Staging instability. The expected security header was observed.
-
-I will rerun the tests on Monday, generate the final evidence and clarify the remaining security validation scenarios with the development team.
-
-Status: Pending final validation.
-
-
-
-2467
-QA Validation Update – 18/12/2026
-
-Further validation has been temporarily postponed due to the prioritisation of security vulnerability tickets.
-
-An HTTP 500 error was previously observed while the Product API feature toggle was enabled. Further investigation with the development team is required to confirm the root cause.
-
-Testing will resume once the high-priority security tickets have been completed.
+Screenshots are attached for reference. Further validation of the specific Snyk findings is required.
 
 
 
+QA Validation — PASSED
 
+- Both ticket-specific tests passed. The full regression suite, including E2E tests, completed with 37 passed, 1 failed and 1 skipped. All four previously failing automated tests passed after the test adjustments.
+- The remaining failure (BAB21) is a known issue related to Holiday IDs accepting non-numeric values. BBE02 was intentionally skipped because the Bury functionality is not implemented in staging.
 
-2504
-QA Validation Update – 18/12/2026
-
-Both ticket-specific tests passed successfully.
-
-Full regression results:
-
-- 30 passed.
-- 5 failed.
-
-Failure analysis:
-
-- BAB21: Previously known application bug where the Holiday IDs field accepts non-numeric values.
-- BAB02, BAB03, BAB07 and NX01: Automated tests depend on existing rules, but the rules list in Staging is currently empty. These tests need to create their own test data before execution.
-
-No failures attributable to SKIP-2504 have been identified so far.
-
-As Staging became unavailable at 19:00, the affected tests will be adjusted and the regression will be repeated on Monday to confirm the final results.
-
-Status: Pending final regression validation.
-
-
-
-
-A pendencia nem é mais isso E2E de confirmação das versões A e B do 2490, eu ja executei os testes e2e e passou, agora a pedencia é por que o site nao carregou as imagens dos holidays, giovani falou que eu tinha q fazer deploy do cdn e o deploy falhou, vou executar novamente o deploy na segunda para ver se funciona e pega as imagens se pegar o ticket esta realmente validado, 2367 na verdade eu deixei parado por que apareceram oa tickets de alta prioridade que é de vulnerabilidade, somenre quando terminar todos de alta prioridade ai volto para ele, mas realmente o product api estava dando erro 500 tenho que analisar se é mesmo um probleka que tenho que analisar com o dev
+No functional regressions related to SKIP-2504 were identified.
