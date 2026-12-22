@@ -1,1 +1,9 @@
-Giovani, fiz o deploy da master em Staging (2.2.500.0.111) e terminou com sucesso. No entanto, o Admin está a devolver HTTP 503 – Service Temporarily Unavailable, o que impede o reteste das imagens... estranho...
+QA Regression Testing – SKIP-2491
+
+Functional regression testing was completed successfully following the security vulnerability fixes.
+
+The tested workflows behaved as expected, with no functional regressions identified within the tested scope.
+
+Test evidence and the automated test report are attached.
+
+QA Result: PASSED.
