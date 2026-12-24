@@ -1,43 +1,37 @@
-⚠️ Additional QA Finding – SKIP-2448 | 24/12/2026
+⚠️ QA Validation – SKIP-2478 | 24/12/2026
 
 Environment: Staging
 
-Additional testing identified an issue with the room reallocation warning logic when multiple units of the same room type are available.
+Validation completed:
 
-Test data:
+- Winter Sale is available in the search bar.
+- Winter Sale Deals is displayed in the refinement section and sorting options.
+- The Winter Sale offer type is available in Admin and can be successfully selected, saved and retrieved.
+- Desktop and mobile UI validation completed successfully.
+- Product API and Iglu Ski HSTS releases were successfully deployed to Staging.
+- The Product API feature toggle is enabled.
 
-- Property: Hotel Genevris Cinq
-- Holiday ID: 194261727
-- Occupancy: 4 adults, 2 rooms
+Issue identified:
 
-Steps to reproduce:
+When selecting Winter Sale from the search bar, the search results page displays 30 results. However, the refinement section displays inconsistent availability information:
 
-1. Access the holiday in the New Booking Flow.
-2. Select a multi-room booking with two adults per room.
-3. Observe both selected room types and their respective warning messages.
+- Winter Sale Deals (0), despite 30 search results being displayed.
+- From (0), despite results including departure airports.
+- Show Flight Packages (0), despite flight packages being displayed.
+- The price per person range displays £1–£1, despite results containing higher prices.
 
-Actual result:
-
-Both rooms have valid selections of the same room type. However, each room displays a warning indicating that selecting its currently assigned room type will clear the other room's selection.
+The inconsistency is reproducible on both desktop and mobile.
 
 Expected behaviour:
 
-- Reallocation warnings should consider the inventory of each room type and the current room allocations.
-- When sufficient units are available, multiple rooms should be able to select the same room type without warnings.
-- Warnings should only appear when a new selection genuinely requires clearing another room's allocation.
-- Existing valid selections should remain free of reallocation warnings.
-- Warning messages should update dynamically whenever room selections change.
+Refinement counts, departure airport availability and price ranges should accurately reflect the search results returned.
 
-Customer impact:
+Additional clarification:
 
-Misleading warnings may cause customers to believe their valid room selections are conflicting, potentially creating confusion during the booking process.
-
-Please refer to the attached Room_Allocation_Scenarios.pdf for the expected behaviour across different inventory and multi-room booking scenarios.
+Selecting Winter Sale from the search bar does not automatically change the sorting option from “Iglu recommends” to “Winter Sale Deals”. Please confirm whether this is the intended behaviour.
 
 QA Assessment:
 
-The current implementation represents a significant UX improvement, providing clearer customer communication while maintaining the flexibility of automatic room reallocation. However, the warning logic requires further adjustment.
+The Winter Sale functionality is implemented across the tested interfaces. However, the inconsistencies in the refinement data require further investigation to determine whether they are related to this implementation or an existing issue with the Product API or its integration.
 
-QA Status: PARTIALLY PASSED – Further correction required.
-
-
+QA Status: PARTIALLY PASSED – Further investigation required.
