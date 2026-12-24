@@ -1,37 +1,9 @@
-⚠️ QA Validation – SKIP-2478 | 24/12/2026
+Olá! Estive a validar o SKIP-2478 e deixei um comentário no ticket com os resultados.
 
-Environment: Staging
+A implementação do Winter Sale está presente no Desktop, Mobile e Admin. No entanto, identifiquei uma inconsistência: ao pesquisar por Winter Sale, são apresentados 30 resultados, mas alguns contadores dos filtros apresentam 0 e o intervalo de preços apresenta £1–£1.
 
-Validation completed:
+Como a Product API está ativa, não sei se esta situação está relacionada com as alterações do ticket ou com algum problema já existente na API ou na sua integração.
 
-- Winter Sale is available in the search bar.
-- Winter Sale Deals is displayed in the refinement section and sorting options.
-- The Winter Sale offer type is available in Admin and can be successfully selected, saved and retrieved.
-- Desktop and mobile UI validation completed successfully.
-- Product API and Iglu Ski HSTS releases were successfully deployed to Staging.
-- The Product API feature toggle is enabled.
+Deixei também uma questão sobre o Sort by, para confirmar se deverá mudar automaticamente para Winter Sale Deals ao selecionar a promoção na barra de pesquisa.
 
-Issue identified:
-
-When selecting Winter Sale from the search bar, the search results page displays 30 results. However, the refinement section displays inconsistent availability information:
-
-- Winter Sale Deals (0), despite 30 search results being displayed.
-- From (0), despite results including departure airports.
-- Show Flight Packages (0), despite flight packages being displayed.
-- The price per person range displays £1–£1, despite results containing higher prices.
-
-The inconsistency is reproducible on both desktop and mobile.
-
-Expected behaviour:
-
-Refinement counts, departure airport availability and price ranges should accurately reflect the search results returned.
-
-Additional clarification:
-
-Selecting Winter Sale from the search bar does not automatically change the sorting option from “Iglu recommends” to “Winter Sale Deals”. Please confirm whether this is the intended behaviour.
-
-QA Assessment:
-
-The Winter Sale functionality is implemented across the tested interfaces. However, the inconsistencies in the refinement data require further investigation to determine whether they are related to this implementation or an existing issue with the Product API or its integration.
-
-QA Status: PARTIALLY PASSED – Further investigation required.
+Consegues verificar, por favor? Deixei as evidências no ticket.
