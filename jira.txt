@@ -1,26 +1,43 @@
-✅ QA Retest – SKIP-2448 | 24/12/2026
+⚠️ Additional QA Finding – SKIP-2448 | 24/12/2026
 
 Environment: Staging
 
-The updated room allocation behaviour has been successfully validated.
+Additional testing identified an issue with the room reallocation warning logic when multiple units of the same room type are available.
 
-Validation results:
+Test data:
 
-- The last available unit is not allocated to multiple rooms simultaneously.
-- Automatic room reallocation remains functional.
-- Clear warnings inform customers before and after reallocating a room type.
-- Notifications identify which room has been affected and requires a new selection.
-- A navigation link guides the customer to the affected room.
-- Mandatory room selection validation is displayed correctly.
-- The booking summary dynamically reflects the current room selections.
-- The total booking price is withheld when a room selection is incomplete and displayed again once all rooms have a room type.
+- Property: Hotel Genevris Cinq
+- Holiday ID: 194261727
+- Occupancy: 4 adults, 2 rooms
 
-UX Assessment:
+Steps to reproduce:
 
-The updated implementation provides a clearer, more informative and intuitive customer experience while maintaining the flexibility of automatic room reallocation.
+1. Access the holiday in the New Booking Flow.
+2. Select a multi-room booking with two adults per room.
+3. Observe both selected room types and their respective warning messages.
 
-The previously identified usability concerns have been addressed.
+Actual result:
 
-No blocking issues were identified in the tested scenarios.
+Both rooms have valid selections of the same room type. However, each room displays a warning indicating that selecting its currently assigned room type will clear the other room's selection.
 
-QA Status: PASSED
+Expected behaviour:
+
+- Reallocation warnings should consider the inventory of each room type and the current room allocations.
+- When sufficient units are available, multiple rooms should be able to select the same room type without warnings.
+- Warnings should only appear when a new selection genuinely requires clearing another room's allocation.
+- Existing valid selections should remain free of reallocation warnings.
+- Warning messages should update dynamically whenever room selections change.
+
+Customer impact:
+
+Misleading warnings may cause customers to believe their valid room selections are conflicting, potentially creating confusion during the booking process.
+
+Please refer to the attached Room_Allocation_Scenarios.pdf for the expected behaviour across different inventory and multi-room booking scenarios.
+
+QA Assessment:
+
+The current implementation represents a significant UX improvement, providing clearer customer communication while maintaining the flexibility of automatic room reallocation. However, the warning logic requires further adjustment.
+
+QA Status: PARTIALLY PASSED – Further correction required.
+
+
