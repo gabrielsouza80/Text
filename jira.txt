@@ -1,58 +1,26 @@
-QA Approved – Functional Regression - 2508
+✅ QA Retest – SKIP-2448 | 24/12/2026
 
 Environment: Staging
 
-Full automated regression testing was performed following the deployment of the Ski Site and New Online Booking.
+The updated room allocation behaviour has been successfully validated.
 
-Test results:
-• Passed: 421
-• Failed: 19
-• Flaky: 27
-• Skipped: 31
+Validation results:
 
-The observed failures were attributed to intermittent Staging environment instability. No regressions related to the changes in this ticket were identified.
+- The last available unit is not allocated to multiple rooms simultaneously.
+- Automatic room reallocation remains functional.
+- Clear warnings inform customers before and after reallocating a room type.
+- Notifications identify which room has been affected and requires a new selection.
+- A navigation link guides the customer to the affected room.
+- Mandatory room selection validation is displayed correctly.
+- The booking summary dynamically reflects the current room selections.
+- The total booking price is withheld when a room selection is incomplete and displayed again once all rooms have a room type.
 
-QA Status: Passed – Ready for Deploy.
+UX Assessment:
 
-Detailed Playwright regression report attached (index.zip).
+The updated implementation provides a clearer, more informative and intuitive customer experience while maintaining the flexibility of automatic room reallocation.
 
+The previously identified usability concerns have been addressed.
 
+No blocking issues were identified in the tested scenarios.
 
-
-QA Passed – SKIP-2459
-
-Successfully validated the page titles and meta descriptions using browser DevTools for all four steps of the new Online Booking flow:
-
-• Select Your Options – PASS
-• Passenger & Contact Details – PASS
-• Payment Details – PASS
-• Booking Confirmation – PASS
-
-Verified that each page has a relevant title, a specific meta description and the robots directive set to 'noindex, nofollow'.
-
-All acceptance criteria met.
-Test evidence attached.
-
-QA Status: Ready to Deploy.
-
-
-
-
-
-
-2499
-QA Passed – Functional Regression
-
-Manual regression testing was performed across the following Admin areas:
-
-• Property management
-• Resort management
-• CMS and page preview
-• Web Editor
-• Homepage Content Editor
-
-During the initial regression testing, image rendering issues were observed in Staging. Following deployment, property images were successfully revalidated and are now displaying correctly in the tested scenario.
-
-Test evidence attached.
-
-QA Status: Passed – Deployed But Monitoring.
+QA Status: PASSED
