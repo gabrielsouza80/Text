@@ -1,9 +1,7 @@
-Olá! Estive a validar o SKIP-2478 e deixei um comentário no ticket com os resultados.
+Gustavo, boa tarde! Identifiquei um cenário adicional durante o reteste do SKIP-2448.
 
-A implementação do Winter Sale está presente no Desktop, Mobile e Admin. No entanto, identifiquei uma inconsistência: ao pesquisar por Winter Sale, são apresentados 30 resultados, mas alguns contadores dos filtros apresentam 0 e o intervalo de preços apresenta £1–£1.
+Numa reserva de dois quartos, com duas unidades disponíveis do mesmo tipo, ambos estão corretamente selecionados e é possível avançar para a próxima página. No entanto, os dois apresentam avisos de realocação desnecessários, o que pode confundir o cliente.
 
-Como a Product API está ativa, não sei se esta situação está relacionada com as alterações do ticket ou com algum problema já existente na API ou na sua integração.
+Deixei no ticket as evidências, os cenários adicionais e uma proposta de comportamento esperado, considerando a disponibilidade e a alocação das unidades.
 
-Deixei também uma questão sobre o Sort by, para confirmar se deverá mudar automaticamente para Winter Sale Deals ao selecionar a promoção na barra de pesquisa.
-
-Consegues verificar, por favor? Deixei as evidências no ticket.
+Gostaria de saber a tua opinião sobre essa abordagem e se existe alguma implicação técnica que devemos considerar.
